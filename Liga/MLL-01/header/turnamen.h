@@ -95,7 +95,7 @@ void showAllurnamen(listTurnamen l);
 /* I.S. terdefinisi list LM yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 
-bool isTimReferenced(listTurnamen l, adrTim q);
+//bool isTimReferenced(listTurnamen l, adrTim q);
 /* I.S. terdefinisi list mahasiswa dan alamat mata kuliah
         F.S. true jika mata kuliah masih direferensikan oleh KRS mahasiswa */
 

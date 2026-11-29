@@ -4,8 +4,6 @@
 #include <string>
 #include <iostream>
 
-//Mutya Hazna(103012500046)
-
 using namespace std;
 
 struct infoPartisipasi
