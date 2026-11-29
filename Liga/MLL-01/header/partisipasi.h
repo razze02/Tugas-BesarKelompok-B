@@ -13,24 +13,24 @@ struct infoPartisipasi
     string statusPeserta;
 };
 
-typedef  struct elmPartisipasi *addressPartisipasi;   // variabel alias untuk pointer
+typedef  struct elmPartisipasi *adrPartisipasi;   // variabel alias untuk pointer
 
 // kerangka dari elemen list
 struct elmPartisipasi
 {
    infoPartisipasi info;
-   addressTim child;
-   addressPartisipasi next;
+   adrTim child;
+   adrPartisipasi next;
 };
 
 // kerangka dari list
 struct listPartisipasi
 {
-   addressPartisipasi first;
+   adrPartisipasi first;
 };
 
 // pengecekan apakah list kosong
-bool isEmpty(listPartisipasi l);
+bool isEmptyPartisipasi(listPartisipasi l);
 /* I.S. list LK terdefinisi
    F.S. true jika list kosong dan false jika tidak kosong */
 
@@ -40,48 +40,48 @@ void createlistPartisipasi(listPartisipasi &l);
    F.S. terbentuk list kosong */
 
 // manajemen memori
-addressPartisipasi createElmPartisipasi(infoPartisipasi x, addressTim q);
+adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q);
 
 /* I.S. info KRS x dan alamat mata kuliah terdefinisi
    F.S. mengembalikan alamat elemen KRS berisi x, next NULL, dan menunjuk pMatakuliah */
 
-void deleteElmPartisipasi(addressPartisipasi &p);
+void deleteElmPartisipasi(adrPartisipasi &p);
 /* I.S. pointer p terdefinisi
    F.S. elemen KRS di-dealokasi; elemen mata kuliah yang ditunjuk tidak ikut dihapus */
 
 // pencarian sebuah elemen list
-addressPartisipasi findPartisipasi(listPartisipasi l, string idTim);
+adrPartisipasi findPartisipasi(listPartisipasi l, string idTim);
 /* I.S. list LK milik mahasiswa dan ID KRS terdefinisi
    F.S. mengembalikan alamat elemen KRS yang cocok atau NULL jika tidak ditemukan
 */
 
 // penambahan elemen *
-void insertFirstPartisipasi(listPartisipasi &l, addressPartisipasi p);
+void insertFirstPartisipasi(listPartisipasi &l, adrPartisipasi p);
 /* I.S. terdefinisi list LK yang mungkin kosong dan elemen list p
    F.S. menempatkan elemen beralamat p pada awal list */
 
-void insertAfterPartisipasi(listPartisipasi &l, addressPartisipasi prec, addressPartisipasi p);
+void insertAfterPartisipasi(listPartisipasi &l, adrPartisipasi prec, adrPartisipasi p);
 /* I.S. terdefinisi list LK yang mungkin kosong, elemen list p dan elemn list prec
    F.S. menempatkan elemen beralamat p sesudah elemen beralamat prec */
 
-void insertLastPartisipasi(listPartisipasi &l, addressPartisipasi p);
+void insertLastPartisipasi(listPartisipasi &l, adrPartisipasi p);
 /* I.S. terdefinisi list LK yang mungkin kosong dan elemen list p
    F.S. menempatkan elemen beralamat p pada akhir list */
 
 // penghapusan sebuah elemen
-void deleteFirstPartisipasi(listPartisipasi &l, addressPartisipasi &p);
+void deleteFirstPartisipasi(listPartisipasi &l, adrPartisipasi &p);
 /* I.S. terdefinisi list LK yang mungkin kosong dan elemen list p
    F.S. p adalah alamat dari alamat elemen pertama list
         yang akan dihapus dan elemen list selanjutnya akan menjadi
         elemenlist pertama atau tidak ada elemen list pertama*/
 
-void deleteLastPartisipasi(listPartisipasi &l, addressPartisipasi &p);
+void deleteLastPartisipasi(listPartisipasi &l, adrPartisipasi &p);
 /* I.S. terdefinisi list LK yang mungkin kosong dan elemen list p
    F.S. p adalah alamat dari alamat elemen terakhir list
         yang akan dihapus dan elemen list sebelumnya akan menjadi
         elemenlist terakhir atau tidak ada elemen list terakhir */
 
-void deleteAfterPartisipasi(listPartisipasi &l, addressPartisipasi prec, addressPartisipasi &p);
+void deleteAfterPartisipasi(listPartisipasi &l, adrPartisipasi prec, adrPartisipasi &p);
 /* I.S. terdefinisi list LK yang mungkin kosong, elemen list p dan elemn list prec
    F.S. p adalah alamat dari alamat elemen list setelah prec
         yang akan dihapus dan elemen list setelah p akan terhubung

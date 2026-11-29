@@ -13,8 +13,8 @@ void createListPartisipasi(listPartisipasi &l){
     l.first = nullptr;
 }
 
-addressPartisipasi createElmPartisipasi(infoPartisipasi x, addressTim q){
-    addressPartisipasi p;
+adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q){
+    adrPartisipasi p;
 
     p = new elmPartisipasi;
 
@@ -25,15 +25,15 @@ addressPartisipasi createElmPartisipasi(infoPartisipasi x, addressTim q){
     return p;
 }
 
-void deleteElmPartisipasi(addressPartisipasi &p){
+void deleteElmPartisipasi(adrPartisipasi &p){
     if(p != nullptr){
         delete p;
         p = nullptr;
     }
 }
 
-addressPartisipasi findPartisipasi(listPartisipasi l, string idTim){
-    addressPartisipasi p;
+adrPartisipasi findPartisipasi(listPartisipasi l, string idTim){
+    adrPartisipasi p;
 
     p = l.first;
 
@@ -48,12 +48,12 @@ addressPartisipasi findPartisipasi(listPartisipasi l, string idTim){
     return nullptr;
 }
 
-void insertFirstPartisipasi(listPartisipasi &l, addressPartisipasi p){
+void insertFirstPartisipasi(listPartisipasi &l, adrPartisipasi p){
     p->next = l.first;
     l.first = p;
 }
 
-void insertAfterPartisipasi(listPartisipasi &l, addressPartisipasi prec, addressPartisipasi p){
+void insertAfterPartisipasi(listPartisipasi &l, adrPartisipasi prec, adrPartisipasi p){
     if(prec != nullptr){
         p->next = prec->next;
         prec->next = p;

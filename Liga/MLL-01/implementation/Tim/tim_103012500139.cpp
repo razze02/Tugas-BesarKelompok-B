@@ -1,14 +1,14 @@
 #include "../../header/tim.h"
 
-void insertAfterTim(listTim &l, addressTim prec, addressTim p){
+void insertAfterTim(listTim &l, adrTim prec, adrTim p){
     if(prec != nullptr){
         p->next = prec->next;
         prec->next = p;
     }
 }
 
-void insertLastTim(listTim &l, addressTim p){
-    addressTim q;
+void insertLastTim(listTim &l, adrTim p){
+    adrTim q;
 
     if(isEmpty(l)){
         insertFirstTim(l,p);
@@ -24,7 +24,7 @@ void insertLastTim(listTim &l, addressTim p){
     }
 }
 
-void deleteFirstTim(listTim &l, addressTim &p){
+void deleteFirstTim(listTim &l, adrTim &p){
     if(!isEmpty(l)){
         p = l.first;
         l.first = l.first->next;
@@ -32,8 +32,8 @@ void deleteFirstTim(listTim &l, addressTim &p){
     }
 }
 
-void deleteLastTim(listTim &l, addressTim &p){
-    addressTim q;
+void deleteLastTim(listTim &l, adrTim &p){
+    adrTim q;
 
     if(!isEmpty(l)){
         if(l.first->next == nullptr){
@@ -53,7 +53,7 @@ void deleteLastTim(listTim &l, addressTim &p){
     }
 }
 
-void deleteAfterTim(listTim &l, addressTim prec, addressTim &p){
+void deleteAfterTim(listTim &l, adrTim prec, adrTim &p){
     if(prec != nullptr && prec->next != nullptr){
         p = prec->next;
         prec->next = p->next;
@@ -62,7 +62,7 @@ void deleteAfterTim(listTim &l, addressTim prec, addressTim &p){
 }
 
 void showTim(listTim l){
-    addressTim p;
+    adrTim p;
 
     p = l.first;
 

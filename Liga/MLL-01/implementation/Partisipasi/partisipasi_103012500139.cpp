@@ -1,33 +1,29 @@
 #include "../../header/partisipasi.h"
 
-void insertLastPartisipasi(listPartisipasi &l, addressPartisipasi p){
-    addressPartisipasi q;
-
-    if(isEmpty(l)){
+void insertLastPartisipasi(listPartisipasi &l,adrPartisipasi p){
+   adrPartisipasi q;
+    if(isEmptyPartisipasi(l)){
         insertFirstPartisipasi(l,p);
     }else{
         q = l.first;
-
         while(q->next != nullptr){
             q = q->next;
         }
-
         q->next = p;
     }
 }
 
-void deleteFirstPartisipasi(listPartisipasi &l, addressPartisipasi &p){
-    if(!isEmpty(l)){
+void deleteFirstPartisipasi(listPartisipasi &l,adrPartisipasi &p){
+    if(!isEmptyPartisipasi(l)){
         p = l.first;
         l.first = l.first->next;
         p->next = nullptr;
     }
 }
 
-void deleteLastPartisipasi(listPartisipasi &l, addressPartisipasi &p){
-    addressPartisipasi q;
-
-    if(!isEmpty(l)){
+void deleteLastPartisipasi(listPartisipasi &l,adrPartisipasi &p){
+   adrPartisipasi q;
+    if(!isEmptyPartisipasi(l)){
         p = l.first;
 
         if(p->next == nullptr){
@@ -43,7 +39,7 @@ void deleteLastPartisipasi(listPartisipasi &l, addressPartisipasi &p){
     }
 }
 
-void deleteAfterPartisipasi(listPartisipasi &l, addressPartisipasi prec, addressPartisipasi &p){
+void deleteAfterPartisipasi(listPartisipasi &l,adrPartisipasi prec,adrPartisipasi &p){
     if(prec != nullptr && prec->next != nullptr){
         p = prec->next;
         prec->next = p->next;
@@ -52,7 +48,7 @@ void deleteAfterPartisipasi(listPartisipasi &l, addressPartisipasi prec, address
 }
 
 void showPartisipasi(listPartisipasi l){
-    addressPartisipasi p;
+   adrPartisipasi p;
 
     p = l.first;
 
@@ -68,15 +64,11 @@ void showPartisipasi(listPartisipasi l){
 
 infoPartisipasi inputPartisipasi(){
     infoPartisipasi x;
-
     cout << "Tanggal Pendaftaran : ";
     getline(cin,x.tanggalPendaftaran);
-
     cout << "Grup : ";
     getline(cin,x.grup);
-
     cout << "Status Peserta : ";
     getline(cin,x.statusPeserta);
-
     return x;
 }

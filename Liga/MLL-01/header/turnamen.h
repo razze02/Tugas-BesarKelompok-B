@@ -20,7 +20,7 @@ typedef struct elmTurnamen *adrTurnamen;  // variabel alias untuk pointer
 // kerangka dari elemen list
 struct elmTurnamen
 {
-   infotypeTurnamen info;
+   infoTurnamen info;
    adrTurnamen next;
    adrTurnamen prev;
    listPartisipasi daftarPartisipasi;
@@ -43,7 +43,7 @@ void createListTurnamen(listTurnamen &l);
    F.S. terbentuk list kosong */
 
 // manajemen memori
-adrTurnamen alokasiTurnamen(infotypeTurnamen x);
+adrTurnamen alokasiTurnamen(infoTurnamen x);
 /* I.S. info mahasiswa x terdefinisi
    F.S. mengembalikan alamat elemen berisi x dengan prev/next NULL
         dan daftar KRS dalam keadaan kosong */
@@ -99,7 +99,7 @@ void showAllurnamen(listTurnamen l);
 /* I.S. terdefinisi list mahasiswa dan alamat mata kuliah
         F.S. true jika mata kuliah masih direferensikan oleh KRS mahasiswa */
 
-infotypeTurnamen inputDataTurnamen();
+infoTurnamen inputDataTurnamen();
 /* I.S. ~
    F.S. meminta data mahasisswa dari user */
 
