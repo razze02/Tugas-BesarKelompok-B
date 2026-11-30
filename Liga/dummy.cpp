@@ -2,113 +2,93 @@
 
 namespace
 {
-    void appendKRS(ListMahasiswa &LM, ListMatakuliah &LMK, const string &nim, const string &kodeMK, const string &id, int semester, int tahunAkademik, const string &kelas)
-    /* I.S. mahasiswa dengan NIM dan mata kuliah dengan kode MK tersedia
-       F.S. elemen KRS baru ditambahkan ke daftar KRS mahasiswa dan terhubung ke mata kuliah */
-    {
-        addressM parent = findElm(LM, nim);
-        addressMK child = findElm(LMK, kodeMK);
-        infotypeK info = {id, kelas, "Aktif", semester, tahunAkademik};
-        addressK node = createElemen(info, child);
-        insertLast(parent->LK, node);
+    void appendPartisipasi(listTurnamen &LT, listTim &LTim, const string &idTurnamen, const string &idTim, const string &tanggalPendaftaran, const string &grup, const string &statusPeserta){
+        adrTurnamen parent = findTurnamen(LT, idTurnamen);
+        adrTim child = findTim(LTim, idTim);
+        if (parent != NULL && child != NULL) {
+            infoPartisipasi info = {tanggalPendaftaran, grup, statusPeserta};
+            adrPartisipasi node = createElmPartisipasi(info, child);
+            insertLastPartisipasi(parent->daftarPartisipasi, node);
+        }
     }
-
-    NilaiAkademik makeNilai(int id, const string &nim, const string &kodeMK, int tugas, int kuis, int uts, int uas)
-    /* I.S. identitas nilai dan seluruh komponen nilai terdefinisi
-       F.S. mengembalikan data nilai akademik dengan nilai akhir dan grade hasil perhitungan */
-    {
-        NilaiAkademik info;
-        info.idNilai = id;
-        info.nim = nim;
-        info.kodeMK = kodeMK;
-        info.semester = 7;
-        info.tahunAkademik = 2026;
-        info.nilaiTugas = tugas;
-        info.nilaiKuis = kuis;
-        info.nilaiUTS = uts;
-        info.nilaiUAS = uas;
-        hitungNilaiAkhir(info);
+    pertandingan makePertandingan(const string &idPertandingan, const string &idTurnamen, const string &babak, const string &idTim1, const string &idTim2, int skorTim1, int skorTim2){
+        pertandingan info;
+        info.idPertandingan = idPertandingan;
+        info.idTurnamen = idTurnamen;
+        info.babak = babak;
+        info.idTim1 = idTim1;
+        info.idTim2 = idTim2;
+        info.skorTim1 = skorTim1;
+        info.skorTim2 = skorTim2;
+        info.pemenang = "";
+        tentukanPemenang(info);
         return info;
     }
 }
 
-void dummyMahasiswa(ListMahasiswa &LM)
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi 5 mahasiswa dengan relasi DLL */
+void dummyTurnamen(listTurnamen &l)
 {
-    const infotypeM data[] = {
-        {"Andi Saputra", "231001", "Informatika", 2023},
-        {"Budi Santoso", "231002", "Informatika", 2023},
-        {"Citra Lestari", "231003", "Sistem Informasi", 2023},
-        {"Dinda Putri", "231004", "Informatika", 2023},
-        {"Eko Pratama", "231005", "Sistem Informasi", 2023}
+    const infoTurnamen data[] = {
+        {"TRN01", "Nusantara_Esports_Cup", "Mobile_Legends", "2026-03-10", "Jakarta"},
+        {"TRN02", "Garuda_Valorant_Open", "Valorant", "2026-04-15", "Bandung"},
+        {"TRN03", "Borneo_PUBG_Series", "PUBG_Mobile", "2026-05-20", "Balikpapan"},
+        {"TRN04", "Java_Dota_Clash", "Dota_2", "2026-06-12", "Surabaya"},
+        {"TRN05", "Merdeka_Arena_Championship", "Mobile_Legends", "2026-08-17", "Yogyakarta"}
     };
-
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressM node = createElemen(data[i]);
-        insertLast(LM, node);
+    for (int i = 0; i < 5; i++) {
+        adrTurnamen node = alokasiTurnamen(data[i]);
+        insertLastTurnamen(l, node);
     }
 }
 
-void dummyMatakuliah(ListMatakuliah &LMK)
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi 5 mata kuliah dalam SLL */
-{
-    const infotypeMK data[] = {
-        {"Algoritma dan Pemrograman", "IF101", 3, 1},
-        {"Struktur Data", "IF102", 3, 2},
-        {"Basis Data", "IF103", 3, 3},
-        {"Pemrograman Berorientasi Objek", "IF104", 3, 3},
-        {"Jaringan Komputer", "IF105", 3, 4}
+void dummyTim(listTim &l){
+    const infoTim data[] = {
+        {"TIM01", "Phoenix_Force", "Raka_Pratama", 5, 120, 4},
+        {"TIM02", "Valkyrie_Squad", "Nadia_Putri", 5, 95, 3},
+        {"TIM03", "Shadow_Wolves", "Dimas_Anggara", 6, 150, 5},
+        {"TIM04", "Cyber_Knights", "Fajar_Nugroho", 5, 80, 2},
+        {"TIM05", "Apex_Titans", "Kevin_Wijaya", 6, 110, 4}
     };
-
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressMK node = createElemen(data[i]);
-        insertLast(LMK, node);
+    for (int i = 0; i < 5; i++) {
+        adrTim node = createElmTim(data[i]);
+        insertLastTim(l, node);
     }
 }
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK)
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. KRS mahasiswa terhubung ke mata kuliah; total 10 relasi */
-{
-    addressM parent = LM.first;
+void dummyPartisipasi(listTurnamen &l, listTim &lt){
+    adrTurnamen parent = l.first;
     while (parent != NULL) {
-        CreateList(parent->LK);
+        createlistPartisipasi(parent->daftarPartisipasi);
         parent = parent->next;
     }
-
-    appendKRS(LM, LMK, "231001", "IF101", "KRS001", 7, 2026, "A");
-    appendKRS(LM, LMK, "231001", "IF103", "KRS002", 7, 2026, "A");
-    appendKRS(LM, LMK, "231002", "IF102", "KRS003", 7, 2026, "B");
-    appendKRS(LM, LMK, "231002", "IF103", "KRS004", 7, 2026, "B");
-    appendKRS(LM, LMK, "231003", "IF101", "KRS005", 7, 2026, "A");
-    appendKRS(LM, LMK, "231003", "IF104", "KRS006", 7, 2026, "A");
-    appendKRS(LM, LMK, "231004", "IF105", "KRS007", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF102", "KRS008", 7, 2026, "B");
-    appendKRS(LM, LMK, "231004", "IF101", "KRS009", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF103", "KRS010", 7, 2026, "B");
+    appendPartisipasi(l, lt, "TRN01", "TIM01", "2026-02-20", "Grup_A", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN01", "TIM03", "2026-02-21", "Grup_A", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN02", "TIM02", "2026-03-25", "Grup_B", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN02", "TIM03", "2026-03-26", "Grup_B", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN03", "TIM01", "2026-05-01", "Grup_A", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN03", "TIM04", "2026-05-02", "Grup_A", "Cadangan");
+    appendPartisipasi(l, lt, "TRN04", "TIM05", "2026-05-28", "Grup_C", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN05", "TIM02", "2026-07-30", "Grup_B", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN04", "TIM01", "2026-05-29", "Grup_C", "Terverifikasi");
+    appendPartisipasi(l, lt, "TRN05", "TIM03", "2026-08-01", "Grup_B", "Terverifikasi");
 }
 
-void dummyNilai(BST &T)
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi 10 data nilai akademik */
-{
-    const NilaiAkademik data[] = {
-        makeNilai(50, "231001", "IF101", 85, 80, 82, 88),
-        makeNilai(30, "231001", "IF103", 80, 75, 78, 82),
-        makeNilai(70, "231002", "IF102", 90, 85, 88, 92),
-        makeNilai(20, "231002", "IF103", 75, 78, 72, 80),
-        makeNilai(40, "231003", "IF101", 88, 90, 85, 87),
-        makeNilai(60, "231003", "IF104", 82, 80, 84, 86),
-        makeNilai(80, "231004", "IF105", 70, 75, 72, 78),
-        makeNilai(35, "231005", "IF102", 85, 82, 80, 84),
-        makeNilai(85, "231004", "IF101", 90, 88, 92, 94),
-        makeNilai(90, "231005", "IF103", 68, 70, 72, 74)
+void dummyPertandingan(BST &q){
+    const pertandingan data[] = {
+        makePertandingan("MTC05", "TRN01", "Perempat_Final", "TIM01", "TIM03", 2, 1),
+        makePertandingan("MTC03", "TRN01", "Semifinal", "TIM01", "TIM02", 2, 0),
+        makePertandingan("MTC07", "TRN02", "Penyisihan", "TIM02", "TIM03", 13, 10),
+        makePertandingan("MTC02", "TRN02", "Semifinal", "TIM02", "TIM04", 13, 8),
+        makePertandingan("MTC04", "TRN03", "Penyisihan", "TIM01", "TIM04", 1, 2),
+        makePertandingan("MTC06", "TRN03", "Final", "TIM04", "TIM05", 2, 1),
+        makePertandingan("MTC08", "TRN04", "Penyisihan", "TIM05", "TIM01", 0, 2),
+        makePertandingan("MTC01", "TRN05", "Penyisihan", "TIM02", "TIM03", 1, 2),
+        makePertandingan("MTC09", "TRN04", "Final", "TIM01", "TIM03", 2, 1),
+        makePertandingan("MTC10", "TRN05", "Final", "TIM03", "TIM05", 3, 2)
     };
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressN node = createElemen(data[i]);
-        insertNode(T, node);
+    for (int i = 0; i < 10; i++) {
+        adrPertandingan node = alokasiPertandingan(data[i]);
+        insertPertandingan(q, node);
     }
 }

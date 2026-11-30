@@ -42,7 +42,6 @@ bool isBeforePertandingan(pertandingan left, pertandingan right);
 /* I.S. record left dan right terdefinisi dengan grade yang dikenal
    F.S. true jika record left berada sebelum record right sesuai urutan BST */
 
-------------;
 /* I.S. komponen tugas, kuis, UTS, dan UAS terdefinisi
    F.S. nilai akhir dibulatkan dari 15% tugas + 15% kuis + 35% UTS + 35% UAS;
         grade q digunakan jika hasil berbobot di luar 0 sampai 100 */

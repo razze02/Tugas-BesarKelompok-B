@@ -2,22 +2,22 @@
 #define DUMMY_H_INCLUDED
 #include "MLL-01/header/partisipasi.h"
 #include "MLL-01/header/turnamen.h"
-#include "BST/header/nilaiBST.h"
+#include "BST/header/pertandinganBST.h"
 
-void dummyMahasiswa(ListMahasiswa &LM);
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi minimal 5 data mahasiswa */
+void dummyTurnamen(listTurnamen &l);
+/* I.S. l terdefinisi dan kosong
+   F.S. l berisi minimal 5 data turnamen */
 
-void dummyMatakuliah(ListMatakuliah &LMK);
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi minimal 5 data mata kuliah */
+void dummyTim(listTim &l);
+/* I.S. l terdefinisi dan kosong
+   F.S. l berisi minimal 5 data tim */
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK);
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. daftar KRS pada elemen mahasiswa berisi minimal 10 relasi ke mata kuliah */
+void dummyPartisipasi(listTurnamen &l, listTim &lt);
+/* I.S. l berisi 5 turnamen dan lt berisi 5 tim
+   F.S. daftar partisipasi pada elemen turnamen berisi minimal 10 relasi ke tim */
 
-void dummyNilai(BST &T);
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi minimal 10 data nilai akademik */
+void dummyPertandingan(BST &q);
+/* I.S. q terdefinisi dan kosong
+   F.S. q berisi minimal 10 data pertandingan */
 
 #endif // DUMMY_H_INCLUDED

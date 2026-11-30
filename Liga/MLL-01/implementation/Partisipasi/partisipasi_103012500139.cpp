@@ -49,15 +49,12 @@ void deleteAfterPartisipasi(listPartisipasi &l,adrPartisipasi prec,adrPartisipas
 
 void showPartisipasi(listPartisipasi l){
    adrPartisipasi p;
-
     p = l.first;
-
     while(p != nullptr){
         cout << "Tanggal Pendaftaran : " << p->info.tanggalPendaftaran << endl;
         cout << "Grup                : " << p->info.grup << endl;
         cout << "Status Peserta      : " << p->info.statusPeserta << endl;
         cout << endl;
-
         p = p->next;
     }
 }
@@ -65,10 +62,10 @@ void showPartisipasi(listPartisipasi l){
 infoPartisipasi inputPartisipasi(){
     infoPartisipasi x;
     cout << "Tanggal Pendaftaran : ";
-    getline(cin,x.tanggalPendaftaran);
+    cin >> x.tanggalPendaftaran;
     cout << "Grup : ";
-    getline(cin,x.grup);
+    cin >> x.grup;
     cout << "Status Peserta : ";
-    getline(cin,x.statusPeserta);
+    cin >> x.statusPeserta;
     return x;
 }

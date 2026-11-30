@@ -77,7 +77,7 @@ void deleteAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen &p)
     }
 }
 
-void showAllurnamen(listTurnamen l)
+void showAllturnamen(listTurnamen l)
 {
     if (isEmptyTurnamen(l))
     {

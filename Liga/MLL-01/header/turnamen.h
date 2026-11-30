@@ -91,7 +91,7 @@ void deleteAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen &p);
         yang akan dihapus dan elemen list setelah p akan terhubung
         langsung dengan prec atau tidak ada elemen list setelahnya */
 
-void showAllurnamen(listTurnamen l);
+void showAllturnamen(listTurnamen l);
 /* I.S. terdefinisi list LM yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 

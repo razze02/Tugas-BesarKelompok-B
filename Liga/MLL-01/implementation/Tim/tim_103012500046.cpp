@@ -130,24 +130,16 @@ void showTim(listTim l){
 
 infoTim inputTim(){
     infoTim x;
-
     cout << "ID Tim : ";
-    getline(cin, x.idTim);
-
+    cin >> x.idTim;
     cout << "Nama Tim : ";
-    getline(cin, x.namaTim);
-
+    cin >> x.namaTim;
     cout << "Nama Kapten : ";
-    getline(cin, x.namaKapten);
-
+    cin >> x.namaKapten;
     cout << "Jumlah Anggota : ";
     cin >> x.jumlahAnggota;
-
     x.poin = 0;
     x.jumlahMenang = 0;
-
-    cin.ignore();
-
     return x;
 }
 
