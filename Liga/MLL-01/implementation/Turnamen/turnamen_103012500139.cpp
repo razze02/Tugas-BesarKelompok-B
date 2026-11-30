@@ -3,28 +3,28 @@
 
 bool isEmptyTurnamen(listTurnamen l)
 {
-    return (l.first == NULL && l.last == NULL);
+    return (l.first == nullptr && l.last == nullptr);
 }
 
 void createListTurnamen(listTurnamen &l)
 {
-    l.first = NULL;
-    l.last = NULL;
+    l.first = nullptr;
+    l.last = nullptr;
 }
 
 adrTurnamen alokasiTurnamen(infoTurnamen x)
 {
     adrTurnamen p = new elmTurnamen;
     p->info = x;
-    p->next = NULL;
-    p->prev = NULL;
+    p->next = nullptr;
+    p->prev = nullptr;
     createlistPartisipasi(p->daftarPartisipasi);
     return p;
 }
 
 void dealokasiTurnamen(adrTurnamen &p)
 {
-    if (p != NULL)
+    if (p != nullptr)
     {
         // Menghapus seluruh elemen relasi partisipasi pada turnamen ini
         adrPartisipasi q;
@@ -35,14 +35,14 @@ void dealokasiTurnamen(adrTurnamen &p)
         }
 
         delete p;
-        p = NULL;
+        p = nullptr;
     }
 }
 
 adrTurnamen findTurnamen(listTurnamen l, string idTurnamen)
 {
     adrTurnamen p = l.first;
-    while (p != NULL)
+    while (p != nullptr)
     {
         if (p->info.idTurnamen == idTurnamen)
         {
@@ -50,7 +50,7 @@ adrTurnamen findTurnamen(listTurnamen l, string idTurnamen)
         }
         p = p->next;
     }
-    return NULL;
+    return nullptr;
 }
 
 void insertFirstTurnamen(listTurnamen &l, adrTurnamen p)
@@ -70,7 +70,7 @@ void insertFirstTurnamen(listTurnamen &l, adrTurnamen p)
 
 void insertAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen p)
 {
-    if (prec != NULL)
+    if (prec != nullptr)
     {
         if (prec == l.last)
         {

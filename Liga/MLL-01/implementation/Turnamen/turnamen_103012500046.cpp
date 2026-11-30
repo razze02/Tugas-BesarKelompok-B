@@ -19,20 +19,20 @@ void deleteFirstTurnamen(listTurnamen &l, adrTurnamen &p)
 {
     if (isEmptyTurnamen(l))
     {
-        p = NULL;
+        p = nullptr;
     }
     else if (l.first == l.last)
     {
         p = l.first;
-        l.first = NULL;
-        l.last = NULL;
+        l.first = nullptr;
+        l.last = nullptr;
     }
     else
     {
         p = l.first;
         l.first = l.first->next;
-        l.first->prev = NULL;
-        p->next = NULL;
+        l.first->prev = nullptr;
+        p->next = nullptr;
     }
 }
 
@@ -40,28 +40,28 @@ void deleteLastTurnamen(listTurnamen &l, adrTurnamen &p)
 {
     if (isEmptyTurnamen(l))
     {
-        p = NULL;
+        p = nullptr;
     }
     else if (l.first == l.last)
     {
         p = l.last;
-        l.first = NULL;
-        l.last = NULL;
+        l.first = nullptr;
+        l.last = nullptr;
     }
     else
     {
         p = l.last;
         l.last = l.last->prev;
-        l.last->next = NULL;
-        p->prev = NULL;
+        l.last->next = nullptr;
+        p->prev = nullptr;
     }
 }
 
 void deleteAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen &p)
 {
-    if (prec == NULL || prec == l.last)
+    if (prec == nullptr || prec == l.last)
     {
-        p = NULL;
+        p = nullptr;
     }
     else if (prec->next == l.last)
     {
@@ -72,8 +72,8 @@ void deleteAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen &p)
         p = prec->next;
         prec->next = p->next;
         p->next->prev = prec;
-        p->next = NULL;
-        p->prev = NULL;
+        p->next = nullptr;
+        p->prev = nullptr;
     }
 }
 
@@ -87,7 +87,7 @@ void showAllturnamen(listTurnamen l)
     {
         adrTurnamen p = l.first;
         int i = 1;
-        while (p != NULL)
+        while (p != nullptr)
         {
             cout << "=== Turnamen #" << i << " ===" << endl;
             cout << "ID Turnamen : " << p->info.idTurnamen << endl;
