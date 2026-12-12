@@ -26,7 +26,6 @@ void dealokasiTurnamen(adrTurnamen &p)
 {
     if (p != nullptr)
     {
-        // Menghapus seluruh elemen relasi partisipasi pada turnamen ini
         adrPartisipasi q;
         while (!isEmptyPartisipasi(p->daftarPartisipasi))
         {

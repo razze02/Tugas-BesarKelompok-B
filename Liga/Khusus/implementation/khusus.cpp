@@ -38,7 +38,7 @@ void khusus2(listTurnamen &lt, listTim &ltm, BST &T)
     }
 
     cout << "\n===== DAFTAR TURNAMEN =====" << endl;
-    showAllTurnamen(lt);
+    showAllturnamen(lt);
 
     string idTurnamen;
 
@@ -140,14 +140,6 @@ void khusus2(listTurnamen &lt, listTim &ltm, BST &T)
 
     khusus2(lt, ltm, T);
 }
-
-void khusus3(listTurnamen &lt, listTim &ltm, BST &T)
-/* I.S. -
-   F.S. Menampilkan Kartu Hasil Studi (KHS) mahasiswa berdasarkan semester tertentu dengan menampilkan
-        daftar mata kuliah beserta nilai yang diperoleh
-*/
-{
-    // tambahkan code disini
 
 // KHUSUS 2
 // Menyimpan hasil pertandingan ke BST

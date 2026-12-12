@@ -34,7 +34,7 @@ struct listTim
 };
 
 // pengecekan apakah list kosong
-bool isEmpty(listTim &ltm);
+bool isEmpty(listTim ltm);
 /* I.S. list LMK terdefinisi
    F.S. true jika list kosong dan false jika tidak kosong */
 

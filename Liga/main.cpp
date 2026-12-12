@@ -1,43 +1,43 @@
 #include <iostream>
-#include "turnamen.h"
-#include "tim.h"
-#include "partisipasi.h"
+#include "MLL-01/header/turnamen.h"
+#include "MLL-01/header/tim.h"
+#include "MLL-01/header/partisipasi.h"
 #include "dummy.h"
 
 using namespace std;
 
 int main()
 {
-    listTurnamen LT;
-    listTim LTim;
+    listTurnamen lt;
+    listTim ltm;
 
-    createListTurnamen(LT);
-    createListTim(LTim);
+    createListTurnamen(lt);
+    createlistTim(ltm);
 
-    dummyTurnamen(LT);
-    dummyTim(LTim);
-    dummyPartisipasi(LT, LTim);
+    dummyTurnamen(lt);
+    dummyTim(ltm);
+    dummyPartisipasi(lt, ltm);
 
     cout << "===================================" << endl;
     cout << "       SELAMAT DATANG DI LIGA.IN   " << endl;
     cout << "===================================" << endl;
 
     cout << endl;
-    showAllTurnamen(LT);
+    showAllturnamen(lt);
 
     cout << endl;
     cout << "===========================" << endl;
     cout << "        DATA TIM           " << endl;
     cout << "===========================" << endl;
 
-    showTim(LTim);
+    showTim(ltm);
 
     cout << endl;
     cout << "===========================" << endl;
     cout << "     DATA PARTISIPASI      " << endl;
     cout << "===========================" << endl;
 
-    adrTurnamen p = LT.first;
+    adrTurnamen p = lt.first;
 
     while (p != NULL)
     {

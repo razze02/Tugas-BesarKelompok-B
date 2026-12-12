@@ -1,13 +1,10 @@
-#include "tim.h"
-
-
-
-bool isEmpty(listTim l){
-    return (l.first == nullptr);
+#include "MLL-01/header/tim.h"
+bool isEmpty(listTim ltm){
+    return (ltm.first == nullptr);
 }
 
-void createlistTim(listTim &l){
-    l.first = nullptr;
+void createlistTim(listTim &ltm){
+    ltm.first = nullptr;
 }
 
 adrTim createElmTim(infoTim x){
@@ -28,10 +25,10 @@ void deleteElmTim(adrTim &p){
     }
 }
 
-adrTim findTim(listTim l, string idTim){
+adrTim findTim(listTim ltm, string idTim){
     adrTim p;
 
-    p = l.first;
+    p = ltm.first;
 
     while(p != nullptr){
         if(p->info.idTim == idTim){
@@ -44,26 +41,26 @@ adrTim findTim(listTim l, string idTim){
     return nullptr;
 }
 
-void insertFirstTim(listTim &l, adrTim p){
-    p->next = l.first;
-    l.first = p;
+void insertFirstTim(listTim &ltm, adrTim p){
+    p->next = ltm.first;
+    ltm.first = p;
 }
 
-void insertAfterTim(listTim &l, adrTim prec, adrTim p){
+void insertAfterTim(listTim &ltm, adrTim prec, adrTim p){
     if(prec != nullptr){
         p->next = prec->next;
         prec->next = p;
     }
 }
 
-void insertLastTim(listTim &l, adrTim p){
+void insertLastTim(listTim &ltm, adrTim p){
     adrTim q;
 
-    if(isEmpty(l)){
-        insertFirstTim(l,p);
+    if(isEmpty(ltm)){
+        insertFirstTim(ltm,p);
     }
     else{
-        q = l.first;
+        q = ltm.first;
 
         while(q->next != nullptr){
             q = q->next;
@@ -73,24 +70,24 @@ void insertLastTim(listTim &l, adrTim p){
     }
 }
 
-void deleteFirstTim(listTim &l, adrTim &p){
-    if(!isEmpty(l)){
-        p = l.first;
-        l.first = l.first->next;
+void deleteFirstTim(listTim &ltm, adrTim &p){
+    if(!isEmpty(ltm)){
+        p = ltm.first;
+        ltm.first = ltm.first->next;
         p->next = nullptr;
     }
 }
 
-void deleteLastTim(listTim &l, adrTim &p){
+void deleteLastTim(listTim &ltm, adrTim &p){
     adrTim q;
 
-    if(!isEmpty(l)){
-        if(l.first->next == nullptr){
-            p = l.first;
-            l.first = nullptr;
+    if(!isEmpty(ltm)){
+        if(ltm.first->next == nullptr){
+            p = ltm.first;
+            ltm.first = nullptr;
         }
         else{
-            q = l.first;
+            q = ltm.first;
 
             while(q->next->next != nullptr){
                 q = q->next;
@@ -102,7 +99,7 @@ void deleteLastTim(listTim &l, adrTim &p){
     }
 }
 
-void deleteAfterTim(listTim &l, adrTim prec, adrTim &p){
+void deleteAfterTim(listTim &ltm, adrTim prec, adrTim &p){
     if(prec != nullptr && prec->next != nullptr){
         p = prec->next;
         prec->next = p->next;
@@ -110,10 +107,10 @@ void deleteAfterTim(listTim &l, adrTim prec, adrTim &p){
     }
 }
 
-void showTim(listTim l){
+void showTim(listTim ltm){
     adrTim p;
 
-    p = l.first;
+    p = ltm.first;
 
     while(p != nullptr){
         cout << "ID Tim          : " << p->info.idTim << endl;
