@@ -5,7 +5,7 @@ namespace
     void appendPartisipasi(listTurnamen &LT, listTim &LTim, const string &idTurnamen, const string &idTim, const string &tanggalPendaftaran, const string &grup, const string &statusPeserta){
         adrTurnamen parent = findTurnamen(LT, idTurnamen);
         adrTim child = findTim(LTim, idTim);
-        if (parent != NULL && child != NULL) {
+        if (parent != nullptr && child != nullptr) {
             infoPartisipasi info = {tanggalPendaftaran, grup, statusPeserta};
             adrPartisipasi node = createElmPartisipasi(info, child);
             insertLastPartisipasi(parent->daftarPartisipasi, node);
@@ -57,7 +57,7 @@ void dummyTim(listTim &l){
 
 void dummyPartisipasi(listTurnamen &l, listTim &lt){
     adrTurnamen parent = l.first;
-    while (parent != NULL) {
+    while (parent != nullptr) {
         createlistPartisipasi(parent->daftarPartisipasi);
         parent = parent->next;
     }

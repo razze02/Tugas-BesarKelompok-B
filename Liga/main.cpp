@@ -1,25 +1,55 @@
 #include <iostream>
-#include "interface.h"
+#include "turnamen.h"
+#include "tim.h"
+#include "partisipasi.h"
 #include "dummy.h"
 
 using namespace std;
 
 int main()
-/* I.S. program mulai dijalankan
-   F.S. data dummy dimuat dan menu utama dijalankan */
 {
-    ListMahasiswa LM = {};
-    ListMatakuliah LMK = {};
-    BST T = {};
+    listTurnamen LT;
+    listTim LTim;
 
-    CreateList(LM);
-    CreateList(LMK);
-    CreateBST(T);
+    createListTurnamen(LT);
+    createListTim(LTim);
 
-    dummyMahasiswa(LM);
-    dummyMatakuliah(LMK);
-    dummyKRS(LM, LMK);
-    dummyNilai(T);
+    dummyTurnamen(LT);
+    dummyTim(LTim);
+    dummyPartisipasi(LT, LTim);
 
-    menu(LM, LMK, T);
+    cout << "===================================" << endl;
+    cout << "       SELAMAT DATANG DI LIGA.IN   " << endl;
+    cout << "===================================" << endl;
+
+    cout << endl;
+    showAllTurnamen(LT);
+
+    cout << endl;
+    cout << "===========================" << endl;
+    cout << "        DATA TIM           " << endl;
+    cout << "===========================" << endl;
+
+    showTim(LTim);
+
+    cout << endl;
+    cout << "===========================" << endl;
+    cout << "     DATA PARTISIPASI      " << endl;
+    cout << "===========================" << endl;
+
+    adrTurnamen p = LT.first;
+
+    while (p != NULL)
+    {
+        cout << "Turnamen : "
+             << p->info.nama << endl;
+
+        showPartisipasi(p->daftarPartisipasi);
+
+        cout << endl;
+
+        p = p->next;
+    }
+
+    return 0;
 }

@@ -16,15 +16,15 @@ adrTurnamen alokasiTurnamen(infoTurnamen x)
 {
     adrTurnamen p = new elmTurnamen;
     p->info = x;
-    p->next = NULL;
-    p->prev = NULL;
+    p->next = nullptr;
+    p->prev = nullptr;
     createlistPartisipasi(p->daftarPartisipasi);
     return p;
 }
 
 void dealokasiTurnamen(adrTurnamen &p)
 {
-    if (p != NULL)
+    if (p != nullptr)
     {
         // Menghapus seluruh elemen relasi partisipasi pada turnamen ini
         adrPartisipasi q;
@@ -35,7 +35,7 @@ void dealokasiTurnamen(adrTurnamen &p)
         }
 
         delete p;
-        p = NULL;
+        p = nullptr;
     }
 }
 
@@ -50,7 +50,7 @@ adrTurnamen findTurnamen(listTurnamen lt, string idTurnamen)
         }
         p = p->next;
     }
-    return NULL;
+    return nullptr;
 }
 
 void insertFirstTurnamen(listTurnamen &lt, adrTurnamen p)
@@ -70,7 +70,7 @@ void insertFirstTurnamen(listTurnamen &lt, adrTurnamen p)
 
 void insertAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen p)
 {
-    if (prec != NULL)
+    if (prec != nullptr)
     {
         if (prec == lt.last)
         {
