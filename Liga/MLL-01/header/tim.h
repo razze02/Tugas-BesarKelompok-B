@@ -34,12 +34,12 @@ struct listTim
 };
 
 // pengecekan apakah list kosong
-bool isEmpty(listTim l);
+bool isEmpty(listTim &ltm);
 /* I.S. list LMK terdefinisi
    F.S. true jika list kosong dan false jika tidak kosong */
 
 // pembuatan list kosong
-void createlistTim(listTim &l);
+void createlistTim(listTim &ltm);
 /* I.S. ~
    F.S. terbentuk list kosong */
 
@@ -53,45 +53,45 @@ void deleteElmTim(adrTim &p);
    F.S. memori yang digunakan p dikembalikan ke sistem */
 
 // pencarian sebuah elemen list
-adrTim findTim(listTim l, string idTim);
+adrTim findTim(listTim &ltm, string idTim);
 /* I.S. list LMK dan kode mata kuliah terdefinisi
    F.S. mengembalikan alamat elemen mata kuliah yang cocok atau NULL jika tidak ditemukan
 */
 
 // penambahan elemen *
-void insertFirstTim(listTim &l, adrTim p);
+void insertFirstTim(listTim &ltm, adrTim p);
 /* I.S. terdefinisi list LMK yang mungkin kosong dan elemen list p
    F.S. menempatkan elemen beralamat p pada awal list */
 
-void insertAfterTim(listTim &l, adrTim prec, adrTim p);
+void insertAfterTim(listTim &ltm, adrTim prec, adrTim p);
 /* I.S. terdefinisi list LMK yang mungkin kosong, elemen list p dan elemn list prec
    F.S. menempatkan elemen beralamat p sesudah elemen beralamat prec */
 
-void insertLastTim(listTim &l, adrTim p);
+void insertLastTim(listTim &ltm, adrTim p);
 /* I.S. terdefinisi list LMK yang mungkin kosong dan elemen list p
    F.S. menempatkan elemen beralamat p pada akhir list */
 
 // penghapusan sebuah elemen
-void deleteFirstTim(listTim &l, adrTim &p);
+void deleteFirstTim(listTim &ltm, adrTim &p);
 /* I.S. terdefinisi list LMK yang mungkin kosong dan elemen list p
    F.S. p adalah alamat dari alamat elemen pertama list
         yang akan dihapus dan elemen list selanjutnya akan menjadi
         elemenlist pertama atau tidak ada elemen list pertama*/
 
-void deleteLastTim(listTim &l, adrTim &p);
+void deleteLastTim(listTim &ltm, adrTim &p);
 
 /* I.S. terdefinisi list LMK yang mungkin kosong dan elemen list p
    F.S. p adalah alamat dari alamat elemen terakhir list
         yang akan dihapus dan elemen list sebelumnya akan menjadi
         elemenlist terakhir atau tidak ada elemen list terakhir */
 
-void deleteAfterTim(listTim &l, adrTim prec, adrTim &p);
+void deleteAfterTim(listTim &ltm, adrTim prec, adrTim &p);
 /* I.S. terdefinisi list LMK yang mungkin kosong, elemen list p dan elemn list prec
    F.S. p adalah alamat dari alamat elemen list setelah prec
         yang akan dihapus dan elemen list setelah p akan terhubung
         langsung dengan prec atau tidak ada elemen list setelahnya */
 
-void showTim(listTim l);
+void showTim(listTim &ltm);
 /* I.S. terdefinisi list LMK yang mungkin kosong
    F.S. jika list tidak kosong menampilkan semua info yang ada pada list */
 

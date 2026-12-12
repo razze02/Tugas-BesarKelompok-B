@@ -1,11 +1,11 @@
 #include "../../header/partisipasi.h"
 
-void insertLastPartisipasi(listPartisipasi &l,adrPartisipasi p){
+void insertLastPartisipasi(listPartisipasi &lp,adrPartisipasi p){
    adrPartisipasi q;
-    if(isEmptyPartisipasi(l)){
-        insertFirstPartisipasi(l,p);
+    if(isEmptyPartisipasi(lp)){
+        insertFirstPartisipasi(lp,p);
     }else{
-        q = l.first;
+        q = lp.first;
         while(q->next != nullptr){
             q = q->next;
         }
@@ -13,21 +13,21 @@ void insertLastPartisipasi(listPartisipasi &l,adrPartisipasi p){
     }
 }
 
-void deleteFirstPartisipasi(listPartisipasi &l,adrPartisipasi &p){
-    if(!isEmptyPartisipasi(l)){
-        p = l.first;
-        l.first = l.first->next;
+void deleteFirstPartisipasi(listPartisipasi &lp,adrPartisipasi &p){
+    if(!isEmptyPartisipasi(lp)){
+        p = lp.first;
+        lp.first = lp.first->next;
         p->next = nullptr;
     }
 }
 
-void deleteLastPartisipasi(listPartisipasi &l,adrPartisipasi &p){
+void deleteLastPartisipasi(listPartisipasi &lp,adrPartisipasi &p){
    adrPartisipasi q;
-    if(!isEmptyPartisipasi(l)){
-        p = l.first;
+    if(!isEmptyPartisipasi(lp)){
+        p = lp.first;
 
         if(p->next == nullptr){
-            l.first = nullptr;
+            lp.first = nullptr;
         }else{
             while(p->next != nullptr){
                 q = p;
@@ -39,7 +39,7 @@ void deleteLastPartisipasi(listPartisipasi &l,adrPartisipasi &p){
     }
 }
 
-void deleteAfterPartisipasi(listPartisipasi &l,adrPartisipasi prec,adrPartisipasi &p){
+void deleteAfterPartisipasi(listPartisipasi &lp,adrPartisipasi prec,adrPartisipasi &p){
     if(prec != nullptr && prec->next != nullptr){
         p = prec->next;
         prec->next = p->next;
@@ -47,9 +47,9 @@ void deleteAfterPartisipasi(listPartisipasi &l,adrPartisipasi prec,adrPartisipas
     }
 }
 
-void showPartisipasi(listPartisipasi l){
+void showPartisipasi(listPartisipasi lp){
    adrPartisipasi p;
-    p = l.first;
+    p = lp.first;
     while(p != nullptr){
         cout << "Tanggal Pendaftaran : " << p->info.tanggalPendaftaran << endl;
         cout << "Grup                : " << p->info.grup << endl;

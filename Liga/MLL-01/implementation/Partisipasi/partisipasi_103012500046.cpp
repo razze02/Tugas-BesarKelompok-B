@@ -5,12 +5,12 @@ using namespace std;
 
 
 
-bool isEmpty(listPartisipasi l){
-    return (l.first == nullptr);
+bool isEmpty(listPartisipasi lp){
+    return (lp.first == nullptr);
 }
 
-void createListPartisipasi(listPartisipasi &l){
-    l.first = nullptr;
+void createListPartisipasi(listPartisipasi &lp){
+    lp.first = nullptr;
 }
 
 adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q){
@@ -32,10 +32,10 @@ void deleteElmPartisipasi(adrPartisipasi &p){
     }
 }
 
-adrPartisipasi findPartisipasi(listPartisipasi l, string idTim){
+adrPartisipasi findPartisipasi(listPartisipasi lp, string idTim){
     adrPartisipasi p;
 
-    p = l.first;
+    p = lp.first;
 
     while(p != nullptr){
         if(p->child->info.idTim == idTim){
@@ -48,12 +48,12 @@ adrPartisipasi findPartisipasi(listPartisipasi l, string idTim){
     return nullptr;
 }
 
-void insertFirstPartisipasi(listPartisipasi &l, adrPartisipasi p){
-    p->next = l.first;
-    l.first = p;
+void insertFirstPartisipasi(listPartisipasi &lp, adrPartisipasi p){
+    p->next = lp.first;
+    lp.first = p;
 }
 
-void insertAfterPartisipasi(listPartisipasi &l, adrPartisipasi prec, adrPartisipasi p){
+void insertAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisipasi p){
     if(prec != nullptr){
         p->next = prec->next;
         prec->next = p;

@@ -1,4 +1,4 @@
-#include "interface.h"
+#include "liga/interface.h"
 
 void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
 /* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi

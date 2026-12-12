@@ -1,6 +1,6 @@
-#include "../header/khusus.h"
+#include ".../header/khusus.h"
 
-void khusus1(ListTurnamen &LM, ListTim &LMK, BST &T)
+void khusus1(listTurnamen &lt, ListTim &LMK, BST &T)
 /* I.S. -
    F.S. Melakukan pengisian nilai mahasiswa dengan memilih mahasiswa dan mata kuliah tersedia.
 */
@@ -9,7 +9,7 @@ void khusus1(ListTurnamen &LM, ListTim &LMK, BST &T)
 
 }
 
-void khusus2(ListTurnamen &LM, ListTim &LMK, BST &T)
+void khusus2(listTurnamen &lt, ListTim &LMK, BST &T)
 /* I.S. -
    F.S. Menyimpan nilai mahasiswake BST berdasarkan nomor resi (unik dan acak).
 */
@@ -18,7 +18,7 @@ void khusus2(ListTurnamen &LM, ListTim &LMK, BST &T)
 
 }
 
-void khusus3(ListTurnamen &LM, ListTim &LMK, BST &T)
+void khusus3(listTurnamen &lt, ListTim &LMK, BST &T)
 /* I.S. -
    F.S. Menampilkan Kartu Hasil Studi (KHS) mahasiswa berdasarkan semester tertentu dengan menampilkan
         daftar mata kuliah beserta nilai yang diperoleh
@@ -28,7 +28,7 @@ void khusus3(ListTurnamen &LM, ListTim &LMK, BST &T)
 
 }
 
-void khusus4(ListTurnamen &LM, ListTim &LMK, BST &T)
+void khusus4(listTurnamen &lt, ListTim &LMK, BST &T)
 /* I.S. -
    F.S. Menghitung Indeks Prestasi Semester (IPS) mahasiswa berdasarkan nilai mata kuliah dan jumlah SKS yang
         diambil pada semester tersebut

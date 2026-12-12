@@ -1,6 +1,6 @@
 #include "../header/bonus.h"
 
-void bonus1(ListTurnamen &LM, ListTim &LMK, BST &T)
+void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
 /* I.S. -
    F.S. Menampilkan mahasiswa dengan IPS tertinggi pada suatu semester.
 */
@@ -9,7 +9,7 @@ void bonus1(ListTurnamen &LM, ListTim &LMK, BST &T)
 
 }
 
-void bonus2(ListTurnamen &LM, ListTim &LMK, BST &T)
+void bonus2(listTurnamen &lt, listTim &ltm, BST &T)
 /* I.S. -
    F.S. Menampilkan mata kuliah dengan jumlah mahasiswa terbanyak.
 */
@@ -17,7 +17,7 @@ void bonus2(ListTurnamen &LM, ListTim &LMK, BST &T)
     // tambahkan code disini
 
 }
-void bonus3(ListTurnamen &LM, ListTim &LMK, BST &T)
+void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
 /* I.S. -
    F.S. Menampilkan transkrip nilai mahasiswa dari seluruh semester.
 */

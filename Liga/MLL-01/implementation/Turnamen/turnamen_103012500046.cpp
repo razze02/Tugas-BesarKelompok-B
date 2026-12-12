@@ -1,71 +1,71 @@
 #include "../../header/turnamen.h"
 
-void insertLastTurnamen(listTurnamen &l, adrTurnamen p)
+void insertLastTurnamen(listTurnamen &lt, adrTurnamen p)
 {
-    if (isEmptyTurnamen(l))
+    if (isEmptyTurnamen(lt))
     {
-        l.first = p;
-        l.last = p;
+        lt.first = p;
+        lt.last = p;
     }
     else
     {
-        p->prev = l.last;
-        l.last->next = p;
-        l.last = p;
+        p->prev = lt.last;
+        lt.last->next = p;
+        lt.last = p;
     }
 }
 
-void deleteFirstTurnamen(listTurnamen &l, adrTurnamen &p)
+void deleteFirstTurnamen(listTurnamen &lt, adrTurnamen &p)
 {
-    if (isEmptyTurnamen(l))
+    if (isEmptyTurnamen(lt))
     {
         p = NULL;
     }
-    else if (l.first == l.last)
+    else if (lt.first == lt.last)
     {
-        p = l.first;
-        l.first = NULL;
-        l.last = NULL;
+        p = lt.first;
+        lt.first = NULL;
+        lt.last = NULL;
     }
     else
     {
-        p = l.first;
-        l.first = l.first->next;
-        l.first->prev = NULL;
+        p = lt.first;
+        lt.first = lt.first->next;
+        lt.first->prev = NULL;
         p->next = NULL;
     }
 }
 
-void deleteLastTurnamen(listTurnamen &l, adrTurnamen &p)
+void deleteLastTurnamen(listTurnamen &lt, adrTurnamen &p)
 {
-    if (isEmptyTurnamen(l))
+    if (isEmptyTurnamen(lt))
     {
         p = NULL;
     }
-    else if (l.first == l.last)
+    else if (lt.first == lt.last)
     {
-        p = l.last;
-        l.first = NULL;
-        l.last = NULL;
+        p = lt.last;
+        lt.first = NULL;
+        lt.last = NULL;
     }
     else
     {
-        p = l.last;
-        l.last = l.last->prev;
-        l.last->next = NULL;
+        p = lt.last;
+        lt.last = lt.last->prev;
+        lt.last->next = NULL;
         p->prev = NULL;
     }
 }
 
-void deleteAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen &p)
+void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p)
 {
-    if (prec == NULL || prec == l.last)
+    if (prec == NULL || prec == lt.last)
     {
         p = NULL;
     }
-    else if (prec->next == l.last)
+    else if (prec->next == lt.last)
     {
-        deleteLastTurnamen(l, p);
+        deleteLastTurnamen(lt, p);
     }
     else
     {

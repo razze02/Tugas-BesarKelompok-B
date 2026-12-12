@@ -1,15 +1,15 @@
 #include "../../header/turnamen.h"
 #include "../../header/partisipasi.h"
 
-bool isEmptyTurnamen(listTurnamen l)
+bool isEmptyTurnamen(listTurnamen lt)
 {
-    return (l.first == NULL && l.last == NULL);
+    return (lt.first == NULL && lt.last == NULL);
 }
 
-void createListTurnamen(listTurnamen &l)
+void createListTurnamen(listTurnamen &lt)
 {
-    l.first = NULL;
-    l.last = NULL;
+    lt.first = NULL;
+    lt.last = NULL;
 }
 
 adrTurnamen alokasiTurnamen(infoTurnamen x)
@@ -39,9 +39,9 @@ void dealokasiTurnamen(adrTurnamen &p)
     }
 }
 
-adrTurnamen findTurnamen(listTurnamen l, string idTurnamen)
+adrTurnamen findTurnamen(listTurnamen lt, string idTurnamen)
 {
-    adrTurnamen p = l.first;
+    adrTurnamen p = lt.first;
     while (p != NULL)
     {
         if (p->info.idTurnamen == idTurnamen)
@@ -53,28 +53,28 @@ adrTurnamen findTurnamen(listTurnamen l, string idTurnamen)
     return NULL;
 }
 
-void insertFirstTurnamen(listTurnamen &l, adrTurnamen p)
+void insertFirstTurnamen(listTurnamen &lt, adrTurnamen p)
 {
-    if (isEmptyTurnamen(l))
+    if (isEmptyTurnamen(lt))
     {
-        l.first = p;
-        l.last = p;
+        lt.first = p;
+        lt.last = p;
     }
     else
     {
-        p->next = l.first;
-        l.first->prev = p;
-        l.first = p;
+        p->next = lt.first;
+        lt.first->prev = p;
+        lt.first = p;
     }
 }
 
-void insertAfterTurnamen(listTurnamen &l, adrTurnamen prec, adrTurnamen p)
+void insertAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen p)
 {
     if (prec != NULL)
     {
-        if (prec == l.last)
+        if (prec == lt.last)
         {
-            insertLastTurnamen(l, p);
+            insertLastTurnamen(lt, p);
         }
         else
         {
