@@ -1,27 +1,33 @@
 #include "../../Bonus/header/bonus.h"
 
-pertandingan dataSementara;
-bool adaDataSementara = false;
+pertandingan dataSementaraBonus;
+bool adaDataSementaraBonus = false;
 
-// Generator ID pertandingan unik dan acak tanpa <cstdlib> dan <ctime>
-string buatIDPertandingan(BST T)
+// ID unik dan acak (LCG sederhana), format P + 5 digit
+string buatIDPertandinganBonus(BST T)
 {
     static unsigned int seed = 12345;
     string id;
 
     do
     {
-        seed = (seed * 1103515245 + 12345) % 2147483648;
-        int angka = (seed % 90000) + 10000;
-        id = "P" + to_string(angka);
+        seed = (seed * 1103515245u + 12345u) % 2147483648u;
+        unsigned int angka = (seed % 90000) + 10000;
+
+        id = "P";
+        unsigned int pembagi = 10000;
+        while (pembagi > 0)
+        {
+            id += char('0' + (angka / pembagi) % 10);
+            pembagi = pembagi / 10;
+        }
     }
     while (findPertandingan(T, id) != nullptr);
 
     return id;
 }
 
-// BONUS 1
-// Mencatat pertandingan antar tim dalam turnamen dan memperbarui poin tim
+// BONUS 1: catat pertandingan + update poin tim
 void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
 {
     if (isEmptyTurnamen(lt))
@@ -34,7 +40,7 @@ void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
     showAllturnamen(lt);
 
     string idTurnamen;
-    cout << "\nMasukkan ID Turnamen: ";
+    cout << "Masukkan ID Turnamen: ";
     cin >> idTurnamen;
 
     adrTurnamen pTurnamen = findTurnamen(lt, idTurnamen);
@@ -54,7 +60,7 @@ void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
     showPartisipasi(pTurnamen->daftarPartisipasi);
 
     string idTim1, idTim2;
-    cout << "\nMasukkan ID Tim 1: ";
+    cout << "Masukkan ID Tim 1: ";
     cin >> idTim1;
     cout << "Masukkan ID Tim 2: ";
     cin >> idTim2;
@@ -97,7 +103,7 @@ void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
 
     tentukanPemenang(x);
 
-    // Aturan: menang (+3 poin, +1 menang), kalah (-1 poin), seri (+1 poin)
+    // menang +3 poin & +1 menang, kalah -1 poin, seri +1 poin
     if (x.skorTim1 > x.skorTim2)
     {
         updateStatistikTim(tim1, 3, 1);
@@ -119,37 +125,46 @@ void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
     cout << "Babak    : " << x.babak << endl;
     cout << tim1->info.namaTim << " : " << x.skorTim1 << endl;
     cout << tim2->info.namaTim << " : " << x.skorTim2 << endl;
-    cout << "Pemenang : " << x.pemenang << endl;
+    if (x.pemenang == "Seri")
+    {
+        cout << "Pemenang : Seri" << endl;
+    }
+    else if (x.pemenang == idTim1)
+    {
+        cout << "Pemenang : " << tim1->info.namaTim << endl;
+    }
+    else
+    {
+        cout << "Pemenang : " << tim2->info.namaTim << endl;
+    }
 
-    dataSementara = x;
-    adaDataSementara = true;
+    dataSementaraBonus = x;
+    adaDataSementaraBonus = true;
 
     bonus2(lt, ltm, T);
 }
 
-// BONUS 2
-// Menyimpan hasil pertandingan ke BST berdasarkan ID pertandingan unik dan acak
+// BONUS 2: simpan ke BST dengan ID unik & acak
 void bonus2(listTurnamen &lt, listTim &ltm, BST &T)
 {
-    if (!adaDataSementara)
+    if (!adaDataSementaraBonus)
     {
         cout << "Tidak ada data pertandingan untuk disimpan!" << endl;
         return;
     }
 
-    dataSementara.idPertandingan = buatIDPertandingan(T);
+    dataSementaraBonus.idPertandingan = buatIDPertandinganBonus(T);
 
-    adrPertandingan p = alokasiPertandingan(dataSementara);
+    adrPertandingan p = alokasiPertandingan(dataSementaraBonus);
     insertPertandingan(T, p);
 
     cout << "\nPertandingan berhasil disimpan ke BST!" << endl;
-    cout << "ID Pertandingan: " << dataSementara.idPertandingan << endl;
+    cout << "ID Pertandingan: " << dataSementaraBonus.idPertandingan << endl;
 
-    adaDataSementara = false;
+    adaDataSementaraBonus = false;
 }
 
-// BONUS 3
-// Menampilkan klasemen turnamen berdasarkan jumlah kemenangan
+// BONUS 3: klasemen (menang terbanyak, lalu poin tertinggi)
 void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
 {
     if (isEmptyTurnamen(lt))
@@ -162,7 +177,7 @@ void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
     showAllturnamen(lt);
 
     string idTurnamen;
-    cout << "\nMasukkan ID Turnamen: ";
+    cout << "Masukkan ID Turnamen: ";
     cin >> idTurnamen;
 
     adrTurnamen pTurnamen = findTurnamen(lt, idTurnamen);
@@ -172,7 +187,6 @@ void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
         return;
     }
 
-    // Salin pointer adrTim dari relasi partisipasi ke array statis
     adrTim daftarTim[100];
     int n = 0;
 
@@ -190,7 +204,7 @@ void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
         return;
     }
 
-    // Bubble sort descending: prioritas jumlahMenang, lalu poin
+    // bubble sort descending
     for (int i = 0; i < n - 1; i++)
     {
         for (int j = 0; j < n - i - 1; j++)
@@ -218,22 +232,21 @@ void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
     cout << "\n========== KLASEMEN TURNAMEN ==========" << endl;
     cout << "Nama Turnamen: " << pTurnamen->info.nama << endl;
     cout << "---------------------------------------" << endl;
-    cout << "No  Nama Tim             Menang   Poin" << endl;
+    cout << "No  Nama Tim        Menang   Poin" << endl;
     cout << "---------------------------------------" << endl;
 
     for (int i = 0; i < n; i++)
     {
         cout << i + 1 << ".  "
-             << daftarTim[i]->info.namaTim << "       "
-             << daftarTim[i]->info.jumlahMenang << "       "
+             << daftarTim[i]->info.namaTim << "      "
+             << daftarTim[i]->info.jumlahMenang << "      "
              << daftarTim[i]->info.poin << endl;
     }
 
     cout << "---------------------------------------" << endl;
 }
 
-// BONUS 4
-// Menampilkan tim yang menjadi juara pada setiap turnamen
+// BONUS 4: juara setiap turnamen
 void bonus4(listTurnamen &lt, listTim &ltm, BST &T)
 {
     if (isEmptyTurnamen(lt))
@@ -260,7 +273,6 @@ void bonus4(listTurnamen &lt, listTim &ltm, BST &T)
             adrTim juara = p->child;
             adrPartisipasi q = p->next;
 
-            // Cari rekor jumlahMenang dan poin tertinggi
             while (q != nullptr)
             {
                 if (q->child->info.jumlahMenang > juara->info.jumlahMenang ||
@@ -272,18 +284,24 @@ void bonus4(listTurnamen &lt, listTim &ltm, BST &T)
                 q = q->next;
             }
 
-            // Tampilkan tim dengan rekor tertinggi (termasuk jika ada juara bersama)
-            q = p;
-            while (q != nullptr)
+            if (juara->info.jumlahMenang == 0 && juara->info.poin == 0)
             {
-                if (q->child->info.jumlahMenang == juara->info.jumlahMenang &&
-                    q->child->info.poin == juara->info.poin)
+                cout << "Belum ada pertandingan, juara belum ditentukan." << endl;
+            }
+            else
+            {
+                q = p;
+                while (q != nullptr)
                 {
-                    cout << "Juara         : " << q->child->info.namaTim << endl;
-                    cout << "Jumlah Menang : " << q->child->info.jumlahMenang << endl;
-                    cout << "Poin          : " << q->child->info.poin << endl;
+                    if (q->child->info.jumlahMenang == juara->info.jumlahMenang &&
+                        q->child->info.poin == juara->info.poin)
+                    {
+                        cout << "Juara         : " << q->child->info.namaTim << endl;
+                        cout << "Jumlah Menang : " << q->child->info.jumlahMenang << endl;
+                        cout << "Poin          : " << q->child->info.poin << endl;
+                    }
+                    q = q->next;
                 }
-                q = q->next;
             }
         }
 
