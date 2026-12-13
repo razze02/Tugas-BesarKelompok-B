@@ -102,3 +102,12 @@ infoTim inputTim(){
     return x;
 }
 
+void updateStatistikTim(adrTim t, int tambahPoin, int tambahMenang)
+{
+    if (t != nullptr)
+    {
+        t->info.poin += tambahPoin;
+        t->info.jumlahMenang += tambahMenang;
+    }
+}
+

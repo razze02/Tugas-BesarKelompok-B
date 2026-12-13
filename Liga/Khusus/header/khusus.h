@@ -23,8 +23,4 @@ void khusus4(listTurnamen &lt, listTim &ltm, BST &T);
 /* I.S. listTurnamen lt terdefinisi
    F.S. Menampilkan tim juara pada setiap turnamen yang terdaftar */
 
-void updateStatistikTim(adrTim t, int tambahPoin, int tambahMenang);
-/* I.S. pointer tim t terdefinisi (tidak NULL), tambahPoin dan tambahMenang terdefinisi
-   F.S. info.poin dan info.jumlahMenang pada tim t bertambah sesuai parameter */
-
 #endif // KHUSUS_H_INCLUDED

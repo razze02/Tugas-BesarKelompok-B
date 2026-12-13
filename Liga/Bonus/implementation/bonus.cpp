@@ -3,15 +3,6 @@
 pertandingan dataSementara;
 bool adaDataSementara = false;
 
-void updateStatistikTim(adrTim t, int tambahPoin, int tambahMenang)
-{
-    if (t != nullptr)
-    {
-        t->info.poin += tambahPoin;
-        t->info.jumlahMenang += tambahMenang;
-    }
-}
-
 // Generator ID pertandingan unik dan acak tanpa <cstdlib> dan <ctime>
 string buatIDPertandingan(BST T)
 {

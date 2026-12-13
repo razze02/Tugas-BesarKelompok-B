@@ -99,4 +99,8 @@ infoTim inputTim();
 /* I.S. ~
    F.S. meminta data mahasisswa dari user */
 
+void updateStatistikTim(adrTim t, int tambahPoin, int tambahMenang);//fungsi pembantu
+/* I.S. pointer tim t terdefinisi (tidak NULL), tambahPoin dan tambahMenang terdefinisi
+   F.S. info.poin dan info.jumlahMenang pada tim t bertambah sesuai nilai parameter */
+
 #endif // TIM_H_INCLUDED
