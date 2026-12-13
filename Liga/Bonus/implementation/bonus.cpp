@@ -1,4 +1,4 @@
-#include "header/bonus.h"
+#include "bonus.h"
 
 pertandingan dataSementara;
 bool adaDataSementara = false;

@@ -1,573 +1,452 @@
 #include "liga/interface.h"
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
+
+#include "interface.h"
+
+void menu(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list turnamen, list tim, dan BST terdefinisi
    F.S. menu utama ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Fitur umum                              ||"<< endl;
-    cout<< "|| 2. Fitur Khusus                            ||"<< endl;
-    cout<< "|| 3. Fitur Bonus                             ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. exit                                    ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||              TURNAMEN E-SPORTS             ||" << endl;
+    cout << "||                  LIGA.IN                  ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Fitur Umum                              ||" << endl;
+    cout << "|| 2. Fitur Khusus                            ||" << endl;
+    cout << "|| 3. Fitur Bonus                             ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Keluar                                  ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmum(LM,LMK,T);
+            menuFiturUmum(LT, LTim, T);
             break;
         case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturKhusus(LM,LMK,T);
+            menuFiturKhusus(LT, LTim, T);
             break;
         case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturBonus(LM,LMK,T);
+            menuFiturBonus(LT, LTim, T);
             break;
-            case 0:
-        break;
-      default:
-        menu(LM,LMK,T);
+        case 0:
+            cout << "Terima kasih telah menggunakan LIGA.IN!" << endl;
+            break;
+        default:
+            menu(LT, LTim, T);
     }
 }
 
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
+
+void menuFiturUmum(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list turnamen, list tim, dan BST terdefinisi
    F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||                  Fitur Umum                ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Mahasiswa                               ||"<< endl;
-    cout<< "|| 2. Matakuliah                              ||"<< endl;
-    cout<< "|| 3. Kartu Rencana Studi                     ||"<< endl;
-    cout<< "|| 4. Nilai                                   ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||                  LIGA.IN                   ||" << endl;
+    cout << "||                  Fitur Umum                ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Data Turnamen                           ||" << endl;
+    cout << "|| 2. Data Tim                                ||" << endl;
+    cout << "|| 3. Data Partisipasi                        ||" << endl;
+    cout << "|| 4. Data Pertandingan (BST)                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
+            menuFiturUmumTurnamen(LT, LTim, T);
             break;
         case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
+            menuFiturUmumTim(LT, LTim, T);
             break;
         case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
+            menuFiturUmumPartisipasi(LT, LTim, T);
             break;
         case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
         case 0:
-            menu(LM,LMK,T);
+            menu(LT, LTim, T);
             break;
-      default:
-        menuFiturUmum(LM,LMK,T);
+        default:
+            menuFiturUmum(LT, LTim, T);
     }
 }
 
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
+
+void menuFiturUmumTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list turnamen terdefinisi
+   F.S. data turnamen ditampilkan */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Kartu Rencana Studi      ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Kartu Rencana Studi (first)      ||"<< endl;
-    cout<< "|| 2. Tambah Kartu Rencana Studi (after)      ||"<< endl;
-    cout<< "|| 3. Tambah Kartu Rencana Studi (last)       ||"<< endl;
-    cout<< "|| 4. Hapus Kartu Rencana Studi (first)       ||"<< endl;
-    cout<< "|| 5. Hapus Kartu Rencana Studi (after)       ||"<< endl;
-    cout<< "|| 6. Hapus Kartu Rencana Studi (last)        ||"<< endl;
-    cout<< "|| 7. Cari Kartu Rencana Studi (NIM)          ||"<< endl;
-    cout<< "|| 8. Tampilkan Seluruh Kartu Rencana Studi   ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||              DATA TURNAMEN                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Tampilkan Seluruh Turnamen              ||" << endl;
+    cout << "|| 2. Cari Turnamen                           ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
+            system("cls");
+            showAllturnamen(LT);
+            system("pause");
+            menuFiturUmumTurnamen(LT, LTim, T);
             break;
-        case 2:
-            // tambahkan codemu disini
 
+        case 2: {
+            string id;
+            cout << "Masukkan ID Turnamen : ";
+            cin >> id;
 
+            adrTurnamen p = findTurnamen(LT, id);
 
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
+            if (p != nullptr) {
+                cout << "ID Turnamen : " << p->info.idTurnamen << endl;
+                cout << "Nama        : " << p->info.nama << endl;
+                cout << "Game        : " << p->info.game << endl;
+                cout << "Tanggal     : " << p->info.tanggal << endl;
+                cout << "Lokasi      : " << p->info.lokasi << endl;
+            } else {
+                cout << "Turnamen tidak ditemukan!" << endl;
+            }
+
+            system("pause");
+            menuFiturUmumTurnamen(LT, LTim, T);
             break;
-        case 3:
-            // tambahkan codemu disini
+        }
 
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
-        case 8:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumKRS(LM,LMK,T);
-            break;
         case 0:
-            menuFiturUmum(LM,LMK,T);
+            menuFiturUmum(LT, LTim, T);
             break;
-      default:
-        menuFiturUmumKRS(LM,LMK,T);
+
+        default:
+            menuFiturUmumTurnamen(LT, LTim, T);
     }
 }
 
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
+
+void menuFiturUmumTim(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list tim terdefinisi
+   F.S. data tim ditampilkan */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Mahasiswa                ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Mahasiswa (first)                ||"<< endl;
-    cout<< "|| 2. Tambah Mahasiswa (after)                ||"<< endl;
-    cout<< "|| 3. Tambah Mahasiswa (last)                 ||"<< endl;
-    cout<< "|| 4. Hapus Mahasiswa (first)                 ||"<< endl;
-    cout<< "|| 5. Hapus Mahasiswa (after)                 ||"<< endl;
-    cout<< "|| 6. Hapus Mahasiswa (last)                  ||"<< endl;
-    cout<< "|| 7. Cari Mahasiswa (NIM)                    ||"<< endl;
-    cout<< "|| 8. Tampilkan Seluruh data Mahasiswa        ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||                  DATA TIM                  ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Tampilkan Seluruh Tim                   ||" << endl;
+    cout << "|| 2. Cari Tim                                ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
+            system("cls");
+            showTim(LTim);
+            system("pause");
+            menuFiturUmumTim(LT, LTim, T);
             break;
-        case 2:
-            // tambahkan codemu disini
 
+        case 2: {
+            string id;
+            cout << "Masukkan ID Tim : ";
+            cin >> id;
 
+            adrTim p = findTim(LTim, id);
 
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
+            if (p != nullptr) {
+                cout << "ID Tim         : " << p->info.idTim << endl;
+                cout << "Nama Tim       : " << p->info.namaTim << endl;
+                cout << "Nama Kapten    : " << p->info.namaKapten << endl;
+                cout << "Jumlah Anggota : " << p->info.jumlahAnggota << endl;
+                cout << "Poin           : " << p->info.poin << endl;
+                cout << "Jumlah Menang  : " << p->info.jumlahMenang << endl;
+            } else {
+                cout << "Tim tidak ditemukan!" << endl;
+            }
+
+            system("pause");
+            menuFiturUmumTim(LT, LTim, T);
             break;
-        case 3:
-            // tambahkan codemu disini
+        }
 
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
-        case 8:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMahasiswa(LM,LMK,T);
-            break;
         case 0:
-            menuFiturUmum(LM,LMK,T);
+            menuFiturUmum(LT, LTim, T);
             break;
-      default:
-        menuFiturUmumMahasiswa(LM,LMK,T);
+
+        default:
+            menuFiturUmumTim(LT, LTim, T);
     }
 }
 
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
+
+void menuFiturUmumPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list turnamen dan list tim terdefinisi
+   F.S. data partisipasi setiap turnamen ditampilkan */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Matakuliah               ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Matakuliah (first)               ||"<< endl;
-    cout<< "|| 2. Tambah Matakuliah (after)               ||"<< endl;
-    cout<< "|| 3. Tambah Matakuliah (last)                ||"<< endl;
-    cout<< "|| 4. Hapus Matakuliah (first)                ||"<< endl;
-    cout<< "|| 5. Hapus Matakuliah (after)                ||"<< endl;
-    cout<< "|| 6. Hapus Matakuliah (last)                 ||"<< endl;
-    cout<< "|| 7. Cari Matakuliah (Kode MK)               ||"<< endl;
-    cout<< "|| 8. Tampilkan Seluruh data Matakuliah       ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
-        case 1:
-            // tambahkan codemu disini
 
+    cout << "================================================" << endl;
+    cout << "||               DATA PARTISIPASI             ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Tampilkan Seluruh Partisipasi           ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
 
+    switch (pilih) {
+        case 1: {
+            system("cls");
 
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
+            adrTurnamen p = LT.first;
+
+            if (p == nullptr) {
+                cout << "Belum ada data turnamen!" << endl;
+            }
+
+            while (p != nullptr) {
+                cout << "\nTurnamen : " << p->info.nama << endl;
+                cout << "----------------------------------------" << endl;
+
+                showPartisipasi(p->daftarPartisipasi);
+
+                p = p->next;
+            }
+
+            system("pause");
+            menuFiturUmumPartisipasi(LT, LTim, T);
             break;
-        case 2:
-            // tambahkan codemu disini
+        }
 
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 4:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 5:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 7:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
-        case 8:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumMatakuliah(LM,LMK,T);
-            break;
         case 0:
-            menuFiturUmum(LM,LMK,T);
+            menuFiturUmum(LT, LTim, T);
             break;
-      default:
-        menuFiturUmumMatakuliah(LM,LMK,T);
+
+        default:
+            menuFiturUmumPartisipasi(LT, LTim, T);
     }
 }
 
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
+
+void menuFiturUmumPertandingan(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. BST pertandingan terdefinisi
+   F.S. data pertandingan ditampilkan */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||        Fitur Umum Nilai (BST)              ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Tambah Nilai                            ||"<< endl;
-    cout<< "|| 2. Hapus Nilai                             ||"<< endl;
-    cout<< "|| 3. Cari Nilai (NIM + Kode MK)              ||"<< endl;
-    cout<< "|| 4. Tampilkan Secara Traversal (in-order)   ||"<< endl;
-    cout<< "|| 5. Tampilkan Secara Traversal (pre-order)  ||"<< endl;
-    cout<< "|| 6. Tampilkan Secara Traversal (post-order) ||"<< endl;
-    cout<< "|| 7. Tampilkan grade minimum, grade maksimum ||"<< endl;
-    cout<< "||    tinggi pohon, dan jumlah node           ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||              DATA PERTANDINGAN             ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Tampilkan In-Order                      ||" << endl;
+    cout << "|| 2. Tampilkan Pre-Order                     ||" << endl;
+    cout << "|| 3. Tampilkan Post-Order                    ||" << endl;
+    cout << "|| 4. Tampilkan Pertandingan                  ||" << endl;
+    cout << "||    dengan ID Terkecil                      ||" << endl;
+    cout << "|| 5. Tampilkan Pertandingan                  ||" << endl;
+    cout << "||    dengan ID Terbesar                      ||" << endl;
+    cout << "|| 6. Tinggi Pohon dan Jumlah Node            ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            system("cls");
+            printInOrder(T);
+            system("pause");
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
+
         case 2:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            system("cls");
+            printPreOrder(T);
+            system("pause");
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
+
         case 3:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            system("cls");
+            printPostOrder(T);
+            system("pause");
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
-        case 4:
-            // tambahkan codemu disini
 
+        case 4: {
+            adrPertandingan p = findMinPertandingan(T);
 
+            if (p != nullptr) {
+                cout << "ID Pertandingan Terkecil : "
+                     << p->info.idPertandingan << endl;
+            } else {
+                cout << "BST masih kosong!" << endl;
+            }
 
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            system("pause");
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
-        case 5:
-            // tambahkan codemu disini
+        }
 
+        case 5: {
+            adrPertandingan p = findMaxPertandingan(T);
 
+            if (p != nullptr) {
+                cout << "ID Pertandingan Terbesar : "
+                     << p->info.idPertandingan << endl;
+            } else {
+                cout << "BST masih kosong!" << endl;
+            }
 
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            system("pause");
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
+        }
+
         case 6:
-            // tambahkan codemu disini
-
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
+            cout << "Tinggi BST : " << heightBST(T) << endl;
+            cout << "Jumlah Node : " << countNodeBST(T) << endl;
+            system("pause");
+            menuFiturUmumPertandingan(LT, LTim, T);
             break;
-        case 7:
-            // tambahkan codemu disini
 
-
-
-            // =================================
-            menuFiturUmumNilai(LM,LMK,T);
-            break;
         case 0:
-            menuFiturUmum(LM,LMK,T);
+            menuFiturUmum(LT, LTim, T);
             break;
-      default:
-        menuFiturUmumNilai(LM,LMK,T);
+
+        default:
+            menuFiturUmumPertandingan(LT, LTim, T);
     }
 }
 
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
+
+void menuFiturKhusus(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list turnamen, list tim, dan BST terdefinisi
    F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||                 Fitur Khusus               ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Melakukan pengisian nilai mahasiswa     ||"<< endl;
-    cout<< "||    dengan memilih mahasiswa dan matakuliah ||"<< endl;
-    cout<< "||    tersedia.                               ||"<< endl;
-    cout<< "|| 2. Menyimpan nilai mahasiswa ke BST        ||"<< endl;
-    cout<< "||    berdasarkan nomor resi (unik dan acak)  ||"<< endl;
-    cout<< "|| 3. Menampilkan Kartu Hasil Studi (KHS)     ||"<< endl;
-    cout<< "||    mahasiswa berdasarkan semester tertentu ||"<< endl;
-    cout<< "||    dengan menampilkan daftar mata kuliah   ||"<< endl;
-    cout<< "||    beserta nilai yang diperoleh.           ||"<< endl;
-    cout<< "|| 4. Menghitung Indeks Prestasi Semester(IPS)||"<< endl;
-    cout<< "||    mahasiswa berdasarkan nilai mata kuliah ||"<< endl;
-    cout<< "||    dan jumlah SKS yang diambil pada        ||"<< endl;
-    cout<< "||    semester tersebut.                      ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||                  LIGA.IN                   ||" << endl;
+    cout << "||                 Fitur Khusus               ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Catat Pertandingan Antar Tim            ||" << endl;
+    cout << "||    dan Perbarui Poin Tim                   ||" << endl;
+    cout << "|| 2. Simpan Hasil Pertandingan ke BST        ||" << endl;
+    cout << "|| 3. Tampilkan Klasemen Turnamen             ||" << endl;
+    cout << "|| 4. Tampilkan Juara Setiap Turnamen         ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
+            khusus1(LT, LTim, T);
+            system("pause");
+            menuFiturKhusus(LT, LTim, T);
             break;
+
         case 2:
-            // tambahkan codemu disini
-
+            khusus2(LT, LTim, T);
+            system("pause");
+            menuFiturKhusus(LT, LTim, T);
             break;
+
         case 3:
-            // tambahkan codemu disini
-
+            khusus3(LT, LTim, T);
+            system("pause");
+            menuFiturKhusus(LT, LTim, T);
             break;
+
         case 4:
-            // tambahkan codemu disini
+            khusus4(LT, LTim, T);
+            system("pause");
+            menuFiturKhusus(LT, LTim, T);
+            break;
 
-            break;
         case 0:
-            menu(LM,LMK,T);
+            menu(LT, LTim, T);
             break;
-      default:
-        menuFiturKhusus(LM,LMK,T);
+
+        default:
+            menuFiturKhusus(LT, LTim, T);
     }
 }
 
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T)
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
+
+void menuFiturBonus(listTurnamen &LT, listTim &LTim, BST &T)
+/* I.S. list turnamen, list tim, dan BST terdefinisi
    F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
 {
     system("cls");
     int pilih;
-    cout<< "================================================"<< endl;
-    cout<< "||      Sistem Informasi Akademik (SIAKAD)    ||"<< endl;
-    cout<< "||                 Fitur Bonus                ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 1. Menampilkan mahasiswa dengan IPS        ||"<< endl;
-    cout<< "||    tertinggi pada suatu semester.          ||"<< endl;
-    cout<< "|| 2. Menampilkan mata kuliah dengan          ||"<< endl;
-    cout<< "||    jumlah mahasiswa terbanyak.             ||"<< endl;
-    cout<< "|| 3. Menampilkan transkrip nilai `           ||"<< endl;
-    cout<< "||    mahasiswa dari seluruh semester.        ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "|| 0. Kembali                                 ||"<< endl;
-    cout<< "================================================"<< endl;
-    cout<< "Pilih : "; cin>>pilih;
-    switch(pilih) {
+
+    cout << "================================================" << endl;
+    cout << "||                  LIGA.IN                   ||" << endl;
+    cout << "||                 Fitur Bonus                ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 1. Tim dengan Kemenangan Terbanyak         ||" << endl;
+    cout << "|| 2. Turnamen dengan Peserta Terbanyak       ||" << endl;
+    cout << "|| 3. Riwayat Pertandingan Suatu Tim          ||" << endl;
+    cout << "================================================" << endl;
+    cout << "|| 0. Kembali                                 ||" << endl;
+    cout << "================================================" << endl;
+    cout << "Pilih : ";
+    cin >> pilih;
+
+    switch (pilih) {
         case 1:
-            // tambahkan codemu disini
-
+            cout << "Fitur bonus 1 belum diimplementasikan." << endl;
+            system("pause");
+            menuFiturBonus(LT, LTim, T);
             break;
+
         case 2:
-            // tambahkan codemu disini
-
+            cout << "Fitur bonus 2 belum diimplementasikan." << endl;
+            system("pause");
+            menuFiturBonus(LT, LTim, T);
             break;
+
         case 3:
-            // tambahkan codemu disini
+            cout << "Fitur bonus 3 belum diimplementasikan." << endl;
+            system("pause");
+            menuFiturBonus(LT, LTim, T);
+            break;
 
-            break;
         case 0:
-            menu(LM,LMK,T);
+            menu(LT, LTim, T);
             break;
-      default:
-        menuFiturBonus(LM,LMK,T);
+
+        default:
+            menuFiturBonus(LT, LTim, T);
     }
 }
