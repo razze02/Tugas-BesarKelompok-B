@@ -1,6 +1,6 @@
 #ifndef DUMMY_H_INCLUDED
 #define DUMMY_H_INCLUDED
-#include "MLL-01/header/partisipasi.h"
+#include "MLL-01/header/tim.h"
 #include "MLL-01/header/turnamen.h"
 #include "BST/header/pertandinganBST.h"
 

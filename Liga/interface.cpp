@@ -1,6 +1,3 @@
-#include "liga/interface.h"
-
-
 #include "interface.h"
 
 void menu(listTurnamen &LT, listTim &LTim, BST &T)

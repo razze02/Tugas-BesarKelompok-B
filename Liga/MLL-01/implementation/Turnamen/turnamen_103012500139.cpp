@@ -1,5 +1,4 @@
 #include "../../header/turnamen.h"
-#include "../../header/partisipasi.h"
 
 bool isEmptyTurnamen(listTurnamen lt)
 {

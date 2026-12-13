@@ -1,4 +1,4 @@
-#include "BST/header/pertandinganBST.h"
+#include "../../BST/header/pertandinganBST.h"
 
 void tentukanPemenang(pertandingan &x)
 {

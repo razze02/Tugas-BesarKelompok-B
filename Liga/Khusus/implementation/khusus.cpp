@@ -1,4 +1,4 @@
-#include "header/khusus.h"
+#include "../../Khusus/header/khusus.h"
 
 pertandingan dataSementara;
 bool adaDataSementara = false;

@@ -1,4 +1,4 @@
-#include "partisipasi.h"
+#include "../../header/partisipasi.h"
 #include <iostream>
 
 using namespace std;

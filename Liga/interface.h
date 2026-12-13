@@ -1,14 +1,14 @@
 
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
-
 #include <iostream>
 #include <cstdlib>
-#include "turnamen.h"
-#include "tim.h"
-#include "partisipasi.h"
-#include "pertandingan.h"
-#include "khusus.h"
+#include "MLL-01/header/turnamen.h"
+#include "MLL-01/header/tim.h"
+#include "MLL-01/header/partisipasi.h"
+#include "BST/header/pertandinganBST.h"
+#include "Khusus/header/khusus.h"
+#include "Bonus/header/bonus.h"
 
 using namespace std;
 
