@@ -35,6 +35,11 @@ void khusus1(listTurnamen &lt, listTim &ltm, BST &T)
         cout << "Belum ada data turnamen!" << endl;
         return;
     }
+    if (adaDataSementaraKhusus)
+    {
+        cout << "Ada pertandingan sebelumnya yang belum disimpan, disimpan dulu ke BST..." << endl;
+        khusus2(lt, ltm, T);
+    }
 
     cout << "\n===== DAFTAR TURNAMEN =====" << endl;
     showAllturnamen(lt);
@@ -95,6 +100,13 @@ void khusus1(listTurnamen &lt, listTim &ltm, BST &T)
     cout << "Skor Tim 2: ";
     cin >> x.skorTim2;
 
+    if (cin.fail())
+    {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Skor harus berupa angka!" << endl;
+        return;
+    }
     if (x.skorTim1 < 0 || x.skorTim2 < 0)
     {
         cout << "Skor tidak boleh negatif!" << endl;
@@ -141,7 +153,7 @@ void khusus1(listTurnamen &lt, listTim &ltm, BST &T)
     dataSementaraKhusus = x;
     adaDataSementaraKhusus = true;
 
-    khusus2(lt, ltm, T);
+    cout << "\nHasil dicatat. Pilih menu 'Simpan Hasil Pertandingan ke BST' untuk menyimpannya." << endl;
 }
 
 // KHUSUS 2: simpan ke BST dengan ID unik & acak
