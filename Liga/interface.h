@@ -1,39 +1,31 @@
+
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
-#include "MLL-01/header/partisipasi.h"
-#include "MLL-01/header/turnamen.h"
-#include "BST/header/pertandinganBST.h"
 
-void menu(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
+#include <iostream>
+#include <cstdlib>
+#include "turnamen.h"
+#include "tim.h"
+#include "partisipasi.h"
+#include "pertandingan.h"
+#include "khusus.h"
 
-void menuFiturUmum(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
+using namespace std;
 
-void menuFiturUmumKRS(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
+void menu(listTurnamen &LT, listTim &LTim, BST &T);
 
-void menuFiturUmumMahasiswa(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmum(listTurnamen &LT, listTim &LTim, BST &T);
 
-void menuFiturUmumMatakuliah(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumTurnamen(listTurnamen &LT, listTim &LTim, BST &T);
 
-void menuFiturUmumNilai(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumTim(listTurnamen &LT, listTim &LTim, BST &T);
 
-void menuFiturKhusus(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumPartisipasi(listTurnamen &LT, listTim &LTim, BST &T);
 
-void menuFiturBonus(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmumPertandingan(listTurnamen &LT, listTim &LTim, BST &T);
 
-#endif // INTERFACE_H_INCLUDED
+void menuFiturKhusus(listTurnamen &LT, listTim &LTim, BST &T);
+
+void menuFiturBonus(listTurnamen &LT, listTim &LTim, BST &T);
+
+#endif
