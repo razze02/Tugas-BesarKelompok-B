@@ -1,15 +1,18 @@
 #include "../../header/partisipasi.h"
 
+//Mengecek apakah list partisipasi kosong atau tidak dengan melihat pointer first.
 bool isEmptyPartisipasi(listPartisipasi lp)
 {
     return (lp.first == nullptr);
 }
 
+//Membuat list partisipasi dalam kondisi kosong
 void createlistPartisipasi(listPartisipasi &lp)
 {
     lp.first = nullptr;
 }
 
+//Membuat node partisipasi baru.
 adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q)
 {
     adrPartisipasi p = new elmPartisipasi;
@@ -19,6 +22,7 @@ adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q)
     return p;
 }
 
+//Menghapus node partisipasi dari memori.
 void deleteElmPartisipasi(adrPartisipasi &p)
 {
     if (p != nullptr)
@@ -28,6 +32,7 @@ void deleteElmPartisipasi(adrPartisipasi &p)
     }
 }
 
+//Mencari data partisipasi berdasarkan ID tim.
 adrPartisipasi findPartisipasi(listPartisipasi lp, string idTim)
 {
     adrPartisipasi p = lp.first;
@@ -42,6 +47,7 @@ adrPartisipasi findPartisipasi(listPartisipasi lp, string idTim)
     return nullptr;
 }
 
+//Menambahkan node partisipasi di awal list.
 void insertFirstPartisipasi(listPartisipasi &lp, adrPartisipasi p)
 {
     if (p != nullptr)
@@ -51,6 +57,7 @@ void insertFirstPartisipasi(listPartisipasi &lp, adrPartisipasi p)
     }
 }
 
+//Menambahkan node partisipasi setelah node tertentu.
 void insertAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisipasi p)
 {
     if (prec != nullptr && p != nullptr)
@@ -60,6 +67,7 @@ void insertAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisi
     }
 }
 
+//Menambahkan node partisipasi di akhir list.
 void insertLastPartisipasi(listPartisipasi &lp, adrPartisipasi p)
 {
     if (p != nullptr)

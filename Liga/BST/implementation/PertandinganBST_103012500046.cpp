@@ -1,4 +1,6 @@
 #include "../../BST/header/pertandinganBST.h"
+
+//Menghapus data pertandingan berdasarkan ID pertandingan.
 void deletePertandinganById(BST &q, string idPertandingan)
 {
     adrPertandingan p = findPertandingan(q, idPertandingan);
@@ -8,6 +10,7 @@ void deletePertandinganById(BST &q, string idPertandingan)
     }
 }
 
+//Menampilkan data pertandingan menggunakan traversal InOrder (kiri, root, kanan).
 void printInOrder(BST q)
 {
     if (q.root != nullptr)
@@ -22,6 +25,7 @@ void printInOrder(BST q)
     }
 }
 
+//Menampilkan data pertandingan menggunakan traversal PreOrder (root, kiri, kanan).
 void printPreOrder(BST q)
 {
     if (q.root != nullptr)
@@ -36,6 +40,7 @@ void printPreOrder(BST q)
     }
 }
 
+//Menampilkan data pertandingan menggunakan traversal PostOrder (kiri, kanan, root).
 void printPostOrder(BST q)
 {
     if (q.root != nullptr)
@@ -50,6 +55,7 @@ void printPostOrder(BST q)
     }
 }
 
+//Mencari node pertandingan dengan nilai ID terkecil dalam BST.
 adrPertandingan findMinPertandingan(BST q)
 {
     if (isEmptyBST(q))
@@ -64,6 +70,7 @@ adrPertandingan findMinPertandingan(BST q)
     return p;
 }
 
+//Mencari node pertandingan dengan nilai ID terbesar dalam BST.
 adrPertandingan findMaxPertandingan(BST q)
 {
     if (isEmptyBST(q))
@@ -78,6 +85,7 @@ adrPertandingan findMaxPertandingan(BST q)
     return p;
 }
 
+//Menghitung tinggi atau kedalaman Binary Search Tree.
 int heightBST(BST q)
 {
     if (q.root == nullptr)
@@ -99,6 +107,7 @@ int heightBST(BST q)
     return tinggiKanan + 1;
 }
 
+//Menghitung jumlah seluruh node yang terdapat dalam Binary Search Tree.
 int countNodeBST(BST q)
 {
     if (q.root == nullptr)
@@ -113,6 +122,7 @@ int countNodeBST(BST q)
     return 1 + countNodeBST(kiri) + countNodeBST(kanan);
 }
 
+//Meminta pengguna memasukkan data pertandingan dan menentukan pemenang berdasarkan skor.
 pertandingan inputDataPertandingan()
 {
     pertandingan x;

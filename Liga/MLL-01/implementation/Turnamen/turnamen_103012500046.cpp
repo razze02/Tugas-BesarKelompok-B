@@ -1,5 +1,6 @@
 #include "../../header/turnamen.h"
 
+//Untuk menghapus data turnamen yang berada di posisi paling awal list.
 void deleteFirstTurnamen(listTurnamen &lt, adrTurnamen &p)
 {
     p = nullptr;
@@ -21,6 +22,7 @@ void deleteFirstTurnamen(listTurnamen &lt, adrTurnamen &p)
     }
 }
 
+//Untuk menghapus data turnamen yang berada di posisi paling akhir list.
 void deleteLastTurnamen(listTurnamen &lt, adrTurnamen &p)
 {
     p = nullptr;
@@ -42,6 +44,7 @@ void deleteLastTurnamen(listTurnamen &lt, adrTurnamen &p)
     }
 }
 
+//Untuk menghapus data turnamen yang berada setelah node tertentu.
 void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p)
 {
     p = nullptr;
@@ -63,6 +66,7 @@ void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p)
     }
 }
 
+//Untuk menampilkan seluruh data turnamen yang tersimpan di dalam list.
 void showAllturnamen(listTurnamen lt)
 {
     if (isEmptyTurnamen(lt))
@@ -87,6 +91,7 @@ void showAllturnamen(listTurnamen lt)
     }
 }
 
+//Untuk mengecek apakah suatu tim masih terhubung atau terdaftar dalam partisipasi turnamen.
 bool isTimReferenced(listTurnamen lt, adrTim q)
 {
     adrTurnamen t = lt.first;
@@ -106,6 +111,7 @@ bool isTimReferenced(listTurnamen lt, adrTim q)
     return false;
 }
 
+//Untuk meminta pengguna memasukkan data turnamen baru.
 infoTurnamen inputDataTurnamen()
 {
     infoTurnamen x;
