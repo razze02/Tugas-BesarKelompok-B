@@ -50,8 +50,7 @@ void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p);
 void showAllturnamen(listTurnamen lt);
 
 bool isTimReferenced(listTurnamen lt, adrTim q);
-/* F.S. true jika tim q masih terdaftar pada salah satu turnamen */
 
 infoTurnamen inputDataTurnamen();
 
-#endif // TURNAMEN_H_INCLUDED
+#endif 

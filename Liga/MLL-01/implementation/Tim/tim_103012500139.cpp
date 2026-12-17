@@ -1,5 +1,6 @@
 #include "../../header/tim.h"
 
+//lepas elemen pertama dari list, alamatnya disimpen di p
 void deleteFirstTim(listTim &ltm, adrTim &p)
 {
     p = nullptr;
@@ -11,6 +12,7 @@ void deleteFirstTim(listTim &ltm, adrTim &p)
     }
 }
 
+//lepas elemen terakhir dari list, alamatnya disimpen di p
 void deleteLastTim(listTim &ltm, adrTim &p)
 {
     p = nullptr;
@@ -34,6 +36,7 @@ void deleteLastTim(listTim &ltm, adrTim &p)
     }
 }
 
+//lepas elemen setelah prec dari list, alamatnya disimpen di p
 void deleteAfterTim(listTim &ltm, adrTim prec, adrTim &p)
 {
     p = nullptr;
@@ -45,6 +48,7 @@ void deleteAfterTim(listTim &ltm, adrTim prec, adrTim &p)
     }
 }
 
+//nampilin semua data tim yang ada di list
 void showTim(listTim &ltm)
 {
     if (isEmpty(ltm))
@@ -67,6 +71,7 @@ void showTim(listTim &ltm)
     }
 }
 
+//minta user ngisi data tim, poin dan jumlah menang otomatis 0
 infoTim inputTim()
 {
     infoTim x;
@@ -83,6 +88,7 @@ infoTim inputTim()
     return x;
 }
 
+//nambahin poin dan jumlah menang ke tim t sesuai parameter
 void updateStatistikTim(adrTim t, int tambahPoin, int tambahMenang)
 {
     if (t != nullptr)

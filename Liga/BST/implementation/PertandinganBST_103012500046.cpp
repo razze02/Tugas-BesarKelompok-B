@@ -14,7 +14,7 @@ static void cetakNode(adrPertandingan p)
     cout << "-----------------------------" << endl;
 }
 
-//Menghapus data pertandingan berdasarkan ID pertandingan.
+//cari node dari id-nya dulu, kalau ketemu langsung dihapus
 void deletePertandinganById(BST &q, string idPertandingan)
 {
     adrPertandingan p = findPertandingan(q, idPertandingan);
@@ -24,7 +24,7 @@ void deletePertandinganById(BST &q, string idPertandingan)
     }
 }
 
-//Menampilkan data pertandingan menggunakan traversal InOrder (kiri, root, kanan).
+//nampilin semua pertandingan urutan kiri-root-kanan (id kecil ke besar)
 void printInOrder(BST q)
 {
     if (q.root != nullptr)
@@ -39,7 +39,7 @@ void printInOrder(BST q)
     }
 }
 
-//Menampilkan data pertandingan menggunakan traversal PreOrder (root, kiri, kanan).
+//nampilin semua pertandingan urutan root-kiri-kanan
 void printPreOrder(BST q)
 {
     if (q.root != nullptr)
@@ -54,7 +54,7 @@ void printPreOrder(BST q)
     }
 }
 
-//Menampilkan data pertandingan menggunakan traversal PostOrder (kiri, kanan, root).
+//nampilin semua pertandingan urutan kiri-kanan-root
 void printPostOrder(BST q)
 {
     if (q.root != nullptr)
@@ -69,7 +69,7 @@ void printPostOrder(BST q)
     }
 }
 
-//Mencari node pertandingan dengan nilai ID terkecil dalam BST.
+//nyari node dengan id paling kecil (geser terus ke kiri)
 adrPertandingan findMinPertandingan(BST q)
 {
     if (isEmptyBST(q))
@@ -84,7 +84,7 @@ adrPertandingan findMinPertandingan(BST q)
     return p;
 }
 
-//Mencari node pertandingan dengan nilai ID terbesar dalam BST.
+//nyari node dengan id paling besar (geser terus ke kanan)
 adrPertandingan findMaxPertandingan(BST q)
 {
     if (isEmptyBST(q))
@@ -99,7 +99,7 @@ adrPertandingan findMaxPertandingan(BST q)
     return p;
 }
 
-//Menghitung tinggi atau kedalaman Binary Search Tree.
+//ngitung tinggi BST secara rekursif, pohon kosong tingginya 0
 int heightBST(BST q)
 {
     if (q.root == nullptr)
@@ -121,7 +121,7 @@ int heightBST(BST q)
     return tinggiKanan + 1;
 }
 
-//Menghitung jumlah seluruh node yang terdapat dalam Binary Search Tree.
+//ngitung jumlah semua node di BST secara rekursif
 int countNodeBST(BST q)
 {
     if (q.root == nullptr)
@@ -136,7 +136,7 @@ int countNodeBST(BST q)
     return 1 + countNodeBST(kiri) + countNodeBST(kanan);
 }
 
-//Meminta pengguna memasukkan data pertandingan dan menentukan pemenang berdasarkan skor.
+//minta user ngisi data pertandingan, pemenang dihitung otomatis dari skor
 pertandingan inputDataPertandingan()
 {
     pertandingan x;

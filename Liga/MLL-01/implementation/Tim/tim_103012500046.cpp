@@ -1,6 +1,6 @@
 #include "../../header/tim.h"
 
-//Untuk mengecek apakah list tim kosong atau tidak.
+//ngecek list tim kosong atau nggak, true kalau first masih null
 bool isEmpty(listTim ltm)
 {
     return (ltm.first == nullptr);
@@ -12,7 +12,7 @@ void createlistTim(listTim &ltm)
     ltm.first = nullptr;
 }
 
-//Untuk membuat elemen atau node tim baru.
+//bikin list tim kosong, first diisi null
 adrTim createElmTim(infoTim x)
 {
     adrTim p = new elmTim;
@@ -21,7 +21,7 @@ adrTim createElmTim(infoTim x)
     return p;
 }
 
-//Untuk menghapus elemen tim dari memori.
+//hapus elemen tim p dari memori terus p di-null-in
 void deleteElmTim(adrTim &p)
 {
     if (p != nullptr)
@@ -31,7 +31,7 @@ void deleteElmTim(adrTim &p)
     }
 }
 
-//Untuk mencari data tim berdasarkan ID tim.
+//nyari tim di list berdasarkan idTim, balikin alamatnya atau null kalau nggak ada
 adrTim findTim(listTim &ltm, string idTim)
 {
     adrTim p = ltm.first;
@@ -46,7 +46,7 @@ adrTim findTim(listTim &ltm, string idTim)
     return nullptr;
 }
 
-//Untuk menambahkan data tim di posisi paling awal list.
+//masukin elemen p di awal list tim
 void insertFirstTim(listTim &ltm, adrTim p)
 {
     if (p != nullptr)
@@ -56,7 +56,7 @@ void insertFirstTim(listTim &ltm, adrTim p)
     }
 }
 
-//Untuk menambahkan data tim setelah node tertentu.
+//masukin elemen p tepat setelah elemen prec
 void insertAfterTim(listTim &ltm, adrTim prec, adrTim p)
 {
     if (prec != nullptr && p != nullptr)
@@ -66,7 +66,7 @@ void insertAfterTim(listTim &ltm, adrTim prec, adrTim p)
     }
 }
 
-//Untuk menambahkan data tim di posisi paling akhir list.
+//masukin elemen p di akhir list tim
 void insertLastTim(listTim &ltm, adrTim p)
 {
     if (p != nullptr)

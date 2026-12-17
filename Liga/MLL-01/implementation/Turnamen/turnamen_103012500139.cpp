@@ -1,16 +1,19 @@
 #include "../../header/turnamen.h"
 
+//ngecek list turnamen kosong atau nggak, first dan last sama-sama null
 bool isEmptyTurnamen(listTurnamen lt)
 {
     return (lt.first == nullptr && lt.last == nullptr);
 }
 
+//bikin list turnamen kosong, first dan last diisi null
 void createListTurnamen(listTurnamen &lt)
 {
     lt.first = nullptr;
     lt.last = nullptr;
 }
 
+//bikin elemen turnamen baru dari info x, prev/next null dan daftar partisipasinya kosong
 adrTurnamen alokasiTurnamen(infoTurnamen x)
 {
     adrTurnamen p = new elmTurnamen;
@@ -21,6 +24,7 @@ adrTurnamen alokasiTurnamen(infoTurnamen x)
     return p;
 }
 
+//hapus turnamen sekalian semua relasi partisipasinya, tim-nya tetap aman
 void dealokasiTurnamen(adrTurnamen &p)
 {
     if (p != nullptr)
@@ -36,6 +40,7 @@ void dealokasiTurnamen(adrTurnamen &p)
     }
 }
 
+//nyari turnamen di list berdasarkan idTurnamen, null kalau nggak ada
 adrTurnamen findTurnamen(listTurnamen lt, string idTurnamen)
 {
     adrTurnamen p = lt.first;
@@ -50,6 +55,7 @@ adrTurnamen findTurnamen(listTurnamen lt, string idTurnamen)
     return nullptr;
 }
 
+//masukin turnamen p di awal list
 void insertFirstTurnamen(listTurnamen &lt, adrTurnamen p)
 {
     if (p == nullptr)
@@ -71,6 +77,7 @@ void insertFirstTurnamen(listTurnamen &lt, adrTurnamen p)
     }
 }
 
+//masukin turnamen p tepat setelah turnamen prec (next dan prev disambung)
 void insertLastTurnamen(listTurnamen &lt, adrTurnamen p)
 {
     if (p == nullptr)
@@ -92,6 +99,7 @@ void insertLastTurnamen(listTurnamen &lt, adrTurnamen p)
     }
 }
 
+//masukin turnamen p di akhir list
 void insertAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen p)
 {
     if (prec == nullptr || p == nullptr)

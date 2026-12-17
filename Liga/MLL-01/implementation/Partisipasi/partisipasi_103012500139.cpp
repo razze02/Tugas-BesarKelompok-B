@@ -1,5 +1,6 @@
 #include "../../header/partisipasi.h"
 
+//lepas relasi pertama dari list, alamatnya disimpen di p
 void deleteFirstPartisipasi(listPartisipasi &lp, adrPartisipasi &p)
 {
     p = nullptr;
@@ -11,6 +12,7 @@ void deleteFirstPartisipasi(listPartisipasi &lp, adrPartisipasi &p)
     }
 }
 
+//lepas relasi terakhir dari list, alamatnya disimpen di p
 void deleteLastPartisipasi(listPartisipasi &lp, adrPartisipasi &p)
 {
     p = nullptr;
@@ -34,6 +36,7 @@ void deleteLastPartisipasi(listPartisipasi &lp, adrPartisipasi &p)
     }
 }
 
+//lepas relasi setelah prec dari list, alamatnya disimpen di p
 void deleteAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisipasi &p)
 {
     p = nullptr;
@@ -45,6 +48,7 @@ void deleteAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisi
     }
 }
 
+//nampilin semua relasi di list (data tim + info pendaftarannya)
 void showPartisipasi(listPartisipasi lp)
 {
     if (isEmptyPartisipasi(lp))
@@ -69,6 +73,7 @@ void showPartisipasi(listPartisipasi lp)
     }
 }
 
+//minta user ngisi tanggal pendaftaran, grup, dan status peserta
 infoPartisipasi inputPartisipasi()
 {
     infoPartisipasi x;

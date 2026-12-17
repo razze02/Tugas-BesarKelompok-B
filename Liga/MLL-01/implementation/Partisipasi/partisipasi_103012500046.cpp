@@ -1,18 +1,18 @@
 #include "../../header/partisipasi.h"
 
-//Mengecek apakah list partisipasi kosong atau tidak dengan melihat pointer first.
+//ngecek list partisipasi kosong atau nggak, true kalau first masih null
 bool isEmptyPartisipasi(listPartisipasi lp)
 {
     return (lp.first == nullptr);
 }
 
-//Membuat list partisipasi dalam kondisi kosong
+//bikin list partisipasi kosong, first diisi null
 void createlistPartisipasi(listPartisipasi &lp)
 {
     lp.first = nullptr;
 }
 
-//Membuat node partisipasi baru.
+//bikin elemen relasi baru dari info x yang nunjuk ke tim q
 adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q)
 {
     adrPartisipasi p = new elmPartisipasi;
@@ -22,7 +22,7 @@ adrPartisipasi createElmPartisipasi(infoPartisipasi x, adrTim q)
     return p;
 }
 
-//Menghapus node partisipasi dari memori.
+//hapus elemen relasi p dari memori, tim yang ditunjuk nggak ikut kehapus
 void deleteElmPartisipasi(adrPartisipasi &p)
 {
     if (p != nullptr)
@@ -32,7 +32,7 @@ void deleteElmPartisipasi(adrPartisipasi &p)
     }
 }
 
-//Mencari data partisipasi berdasarkan ID tim.
+//nyari relasi di list berdasarkan idTim dari tim yang ditunjuk, null kalau nggak ada
 adrPartisipasi findPartisipasi(listPartisipasi lp, string idTim)
 {
     adrPartisipasi p = lp.first;
@@ -47,7 +47,7 @@ adrPartisipasi findPartisipasi(listPartisipasi lp, string idTim)
     return nullptr;
 }
 
-//Menambahkan node partisipasi di awal list.
+//masukin relasi p di awal list
 void insertFirstPartisipasi(listPartisipasi &lp, adrPartisipasi p)
 {
     if (p != nullptr)
@@ -57,7 +57,7 @@ void insertFirstPartisipasi(listPartisipasi &lp, adrPartisipasi p)
     }
 }
 
-//Menambahkan node partisipasi setelah node tertentu.
+//masukin relasi p tepat setelah relasi prec
 void insertAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisipasi p)
 {
     if (prec != nullptr && p != nullptr)
@@ -67,7 +67,7 @@ void insertAfterPartisipasi(listPartisipasi &lp, adrPartisipasi prec, adrPartisi
     }
 }
 
-//Menambahkan node partisipasi di akhir list.
+//masukin relasi p di akhir list
 void insertLastPartisipasi(listPartisipasi &lp, adrPartisipasi p)
 {
     if (p != nullptr)

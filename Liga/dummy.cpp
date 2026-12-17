@@ -59,6 +59,7 @@ static void terapkanHasil(listTim &LTim, pertandingan x)
     }
 }
 
+//ngisi list turnamen pakai 5 data dummy lewat insertLast
 void dummyTurnamen(listTurnamen &l)
 {
     const infoTurnamen data[5] = {
@@ -76,6 +77,7 @@ void dummyTurnamen(listTurnamen &l)
     }
 }
 
+//ngisi list tim pakai 6 data dummy, poin dan menang masih 0
 void dummyTim(listTim &l)
 {
     const infoTim data[6] = {
@@ -94,6 +96,7 @@ void dummyTim(listTim &l)
     }
 }
 
+//nyambungin tim ke turnamen lewat 11 relasi dummy
 void dummyPartisipasi(listTurnamen &l, listTim &lt)
 {
     tambahPartisipasi(l, lt, "TRN01", "TIM01", "2026-02-20", "Grup_A", "Terverifikasi");
@@ -113,6 +116,7 @@ void dummyPartisipasi(listTurnamen &l, listTim &lt)
     tambahPartisipasi(l, lt, "TRN05", "TIM06", "2026-08-01", "Grup_B", "Cadangan");
 }
 
+//masukin 10 pertandingan dummy ke BST sekalian update poin dan menang tim di lt
 void dummyPertandingan(BST &q, listTim &lt)
 {
     // urutan sengaja diacak supaya BST tidak menjadi miring
@@ -137,6 +141,7 @@ void dummyPertandingan(BST &q, listTim &lt)
     }
 }
 
+//manggil semua fungsi dummy sekaligus, totalnya 32 data
 void loadDummy(listTurnamen &LT, listTim &LTim, BST &T)
 {
     dummyTurnamen(LT);

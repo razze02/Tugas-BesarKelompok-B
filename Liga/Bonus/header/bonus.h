@@ -5,22 +5,19 @@
 #include "../../MLL-01/header/turnamen.h"
 #include "../../BST/header/pertandinganBST.h"
 
+//nampilin tim dengan jumlah menang terbanyak dari semua turnamen (kalau seri tampil semua)
 void bonus1(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. listTurnamen lt, listTim ltm, dan BST T terdefinisi
-   F.S. Mencatat pertandingan antar dua tim pada suatu turnamen, memperbarui
-        poin dan jumlah menang tim, lalu menyimpannya ke dalam BST */
+/* I.S. listTim ltm terdefinisi
+   F.S. Menampilkan tim dengan jumlah kemenangan terbanyak untuk seluruh turnamen */
 
+//nampilin turnamen dengan jumlah tim peserta terbanyak (kalau seri tampil semua)
 void bonus2(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. dataSementara berisi hasil pertandingan yang siap disimpan ke BST T
-   F.S. Hasil pertandingan tersimpan ke BST T dengan idPertandingan unik dan acak */
+/* I.S. listTurnamen lt terdefinisi
+   F.S. Menampilkan turnamen dengan jumlah tim peserta terbanyak */
 
+//nampilin riwayat semua pertandingan satu tim berdasarkan idTim, nyari lewat BST
 void bonus3(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. listTurnamen lt terdefinisi
-   F.S. Menampilkan klasemen tim peserta pada turnamen terpilih berdasarkan
-        jumlah menang terbanyak (jika sama, diurutkan berdasarkan poin tertinggi) */
-
-void bonus4(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. listTurnamen lt terdefinisi
-   F.S. Menampilkan tim juara pada setiap turnamen yang ada dalam listTurnamen */
+/* I.S. listTim ltm dan BST T terdefinisi
+   F.S. Menampilkan riwayat pertandingan dari tim yang dipilih */
 
 #endif // BONUS_H_INCLUDED

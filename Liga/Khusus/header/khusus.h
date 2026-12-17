@@ -6,21 +6,8 @@
 #include "../../BST/header/pertandinganBST.h"
 
 void khusus1(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. listTurnamen lt, listTim ltm, dan BST T terdefinisi
-   F.S. Mencatat hasil pertandingan antar dua tim peserta pada suatu turnamen,
-        memperbarui poin serta jumlah menang tim, lalu menyimpannya ke BST */
-
 void khusus2(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. dataSementara berisi hasil pertandingan yang siap disimpan
-   F.S. Hasil pertandingan disimpan ke BST T dengan idPertandingan yang unik dan acak */
-
 void khusus3(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. listTurnamen lt terdefinisi
-   F.S. Menampilkan klasemen tim peserta pada turnamen terpilih berdasarkan
-        jumlah menang terbanyak (dan poin tertinggi jika jumlah menang sama) */
-
 void khusus4(listTurnamen &lt, listTim &ltm, BST &T);
-/* I.S. listTurnamen lt terdefinisi
-   F.S. Menampilkan tim juara pada setiap turnamen yang terdaftar */
 
-#endif // KHUSUS_H_INCLUDED
+#endif 

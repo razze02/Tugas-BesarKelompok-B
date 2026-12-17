@@ -1,7 +1,5 @@
 #include "interface.h"
 
-// ======================= FUNGSI BANTU =======================
-
 static void garis()
 {
     cout << "================================================" << endl;
@@ -185,7 +183,6 @@ static adrPartisipasi buatRelasi(listTim &LTim, adrTurnamen t)
     return createElmPartisipasi(x, m);
 }
 
-// ---------- pertandingan ----------
 static void tampilPertandingan(adrPertandingan p)
 {
     cout << "ID Pertandingan : " << p->info.idPertandingan << endl;
@@ -198,8 +195,7 @@ static void tampilPertandingan(adrPertandingan p)
     cout << "Pemenang        : " << p->info.pemenang << endl;
 }
 
-// ======================= MENU UTAMA =======================
-
+//menu utama, dari sini bisa ke load dummy dan semua sub menu
 void menu(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;
@@ -264,8 +260,8 @@ void menu(listTurnamen &LT, listTim &LTim, BST &T)
     }
 }
 
-// ======================= MENU TURNAMEN =======================
 
+//menu buat operasi list turnamen (insert, delete, show, find)
 void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;
@@ -423,8 +419,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
     }
 }
 
-// ======================= MENU TIM =======================
-
+//menu buat operasi list tim (insert, delete, show, find)
 void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;
@@ -584,8 +579,8 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
     }
 }
 
-// ======================= MENU PARTISIPASI =======================
 
+//menu buat operasi relasi tim ke turnamen (tambah, hapus, show, find)
 void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;
@@ -798,8 +793,8 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
     }
 }
 
-// ======================= MENU KHUSUS =======================
 
+//menu fitur khusus (catat pertandingan, simpan ke BST, klasemen, juara)
 void menuKhusus(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;
@@ -845,8 +840,7 @@ void menuKhusus(listTurnamen &LT, listTim &LTim, BST &T)
     }
 }
 
-// ======================= MENU BONUS =======================
-
+//menu fitur bonus (catat pertandingan, simpan ke BST, klasemen, juara)
 void menuBonus(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;
@@ -857,10 +851,9 @@ void menuBonus(listTurnamen &LT, listTim &LTim, BST &T)
         garis();
         cout << "                FITUR BONUS" << endl;
         garis();
-        cout << " 1. Catat Pertandingan & Update Poin Tim" << endl;
-        cout << " 2. Simpan Hasil Pertandingan ke BST" << endl;
-        cout << " 3. Tampilkan Klasemen Turnamen" << endl;
-        cout << " 4. Tampilkan Juara Setiap Turnamen" << endl;
+        cout << " 1. Tim dengan Kemenangan Terbanyak" << endl;
+        cout << " 2. Turnamen dengan Peserta Terbanyak" << endl;
+        cout << " 3. Riwayat Pertandingan Suatu Tim" << endl;
         cout << " 0. Kembali" << endl;
         garis();
         cout << "Pilih : ";
@@ -880,10 +873,6 @@ void menuBonus(listTurnamen &LT, listTim &LTim, BST &T)
             bonus3(LT, LTim, T);
             jeda();
             break;
-        case 4:
-            bonus4(LT, LTim, T);
-            jeda();
-            break;
         case 0:
             break;
         default:
@@ -892,8 +881,7 @@ void menuBonus(listTurnamen &LT, listTim &LTim, BST &T)
     }
 }
 
-// ======================= MENU BST =======================
-
+//menu buat nampilin dan nyari data pertandingan di BST
 void menuBST(listTurnamen &LT, listTim &LTim, BST &T)
 {
     int pilih = -1;

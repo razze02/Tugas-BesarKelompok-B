@@ -1,6 +1,6 @@
 #include "../../header/turnamen.h"
 
-//Untuk menghapus data turnamen yang berada di posisi paling awal list.
+//lepas turnamen pertama dari list, alamatnya disimpen di p
 void deleteFirstTurnamen(listTurnamen &lt, adrTurnamen &p)
 {
     p = nullptr;
@@ -22,7 +22,7 @@ void deleteFirstTurnamen(listTurnamen &lt, adrTurnamen &p)
     }
 }
 
-//Untuk menghapus data turnamen yang berada di posisi paling akhir list.
+//lepas turnamen terakhir dari list, alamatnya disimpen di p
 void deleteLastTurnamen(listTurnamen &lt, adrTurnamen &p)
 {
     p = nullptr;
@@ -44,7 +44,7 @@ void deleteLastTurnamen(listTurnamen &lt, adrTurnamen &p)
     }
 }
 
-//Untuk menghapus data turnamen yang berada setelah node tertentu.
+//lepas turnamen setelah prec dari list, alamatnya disimpen di p
 void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p)
 {
     p = nullptr;
@@ -66,7 +66,7 @@ void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p)
     }
 }
 
-//Untuk menampilkan seluruh data turnamen yang tersimpan di dalam list.
+//nampilin semua turnamen yang ada di list
 void showAllturnamen(listTurnamen lt)
 {
     if (isEmptyTurnamen(lt))
@@ -91,7 +91,7 @@ void showAllturnamen(listTurnamen lt)
     }
 }
 
-//Untuk mengecek apakah suatu tim masih terhubung atau terdaftar dalam partisipasi turnamen.
+//ngecek tim q masih kepake di partisipasi turnamen mana pun atau nggak
 bool isTimReferenced(listTurnamen lt, adrTim q)
 {
     adrTurnamen t = lt.first;
@@ -111,7 +111,7 @@ bool isTimReferenced(listTurnamen lt, adrTim q)
     return false;
 }
 
-//Untuk meminta pengguna memasukkan data turnamen baru.
+//minta user ngisi data turnamen (id, nama, game, tanggal, lokasi)
 infoTurnamen inputDataTurnamen()
 {
     infoTurnamen x;

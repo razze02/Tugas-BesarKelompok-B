@@ -1,5 +1,6 @@
 #include "../../BST/header/pertandinganBST.h"
 
+//nentuin pemenang dari skor, isi x.pemenang pakai idTim yang menang atau "Seri"
 void tentukanPemenang(pertandingan &x)
 {
     if (x.skorTim1 > x.skorTim2)
@@ -16,21 +17,25 @@ void tentukanPemenang(pertandingan &x)
     }
 }
 
+//ngebandingin idPertandingan left sama right, true kalau left lebih kecil (urutan BST)
 bool isBeforePertandingan(pertandingan left, pertandingan right)
 {
     return left.idPertandingan < right.idPertandingan;
 }
 
+//ngecek BST kosong atau nggak, true kalau root masih null
 bool isEmptyBST(BST q)
 {
     return q.root == nullptr;
 }
 
+//bikin BST kosong, root diisi null
 void createBST(BST &q)
 {
     q.root = nullptr;
 }
 
+//bikin node pertandingan baru dari info x, anak kiri dan kanan null
 adrPertandingan alokasiPertandingan(pertandingan x)
 {
     adrPertandingan p = new nodePertandingan;
@@ -40,6 +45,7 @@ adrPertandingan alokasiPertandingan(pertandingan x)
     return p;
 }
 
+//hapus node p dari memori terus p di-null-in
 void dealokasiPertandingan(adrPertandingan &p)
 {
     if (p != nullptr)
@@ -49,6 +55,7 @@ void dealokasiPertandingan(adrPertandingan &p)
     }
 }
 
+//nyari node berdasarkan idPertandingan, geser kiri/kanan sesuai urutan BST
 adrPertandingan findPertandingan(BST q, string idPertandingan)
 {
     adrPertandingan p = q.root;
@@ -66,6 +73,7 @@ adrPertandingan findPertandingan(BST q, string idPertandingan)
     return p;
 }
 
+//nyisipin node p ke BST sesuai idPertandingan, kalau id udah ada nggak dimasukin
 void insertPertandingan(BST &q, adrPertandingan p)
 {
     if (p == nullptr)
@@ -112,6 +120,7 @@ void insertPertandingan(BST &q, adrPertandingan p)
     }
 }
 
+//hapus node p dari BST, kalau punya dua anak diganti isinya pakai successor
 void deleteNodePertandingan(BST &q, adrPertandingan &p)
 {
     if (p == nullptr)
