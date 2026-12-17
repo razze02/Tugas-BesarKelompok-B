@@ -33,24 +33,17 @@ struct listTurnamen
 
 bool isEmptyTurnamen(listTurnamen lt);
 void createListTurnamen(listTurnamen &lt);
-
 adrTurnamen alokasiTurnamen(infoTurnamen x);
 void dealokasiTurnamen(adrTurnamen &p);
-
 adrTurnamen findTurnamen(listTurnamen lt, string idTurnamen);
-
 void insertFirstTurnamen(listTurnamen &lt, adrTurnamen p);
 void insertAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen p);
 void insertLastTurnamen(listTurnamen &lt, adrTurnamen p);
-
 void deleteFirstTurnamen(listTurnamen &lt, adrTurnamen &p);
 void deleteLastTurnamen(listTurnamen &lt, adrTurnamen &p);
 void deleteAfterTurnamen(listTurnamen &lt, adrTurnamen prec, adrTurnamen &p);
-
 void showAllturnamen(listTurnamen lt);
-
 bool isTimReferenced(listTurnamen lt, adrTim q);
-
 infoTurnamen inputDataTurnamen();
 
 #endif 

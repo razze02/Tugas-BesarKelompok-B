@@ -27,7 +27,7 @@ string buatIDPertandinganKhusus(BST T)
     return id;
 }
 
-// KHUSUS 1: catat pertandingan + update poin tim
+//nyatet hasil pertandingan dua tim di satu turnamen terus update poin sama menang timnya
 void khusus1(listTurnamen &lt, listTim &ltm, BST &T)
 {
     if (isEmptyTurnamen(lt))
@@ -156,7 +156,7 @@ void khusus1(listTurnamen &lt, listTim &ltm, BST &T)
     cout << "\nHasil dicatat. Pilih menu 'Simpan Hasil Pertandingan ke BST' untuk menyimpannya." << endl;
 }
 
-// KHUSUS 2: simpan ke BST dengan ID unik & acak
+//nyimpen hasil pertandingan sementara ke BST pakai id acak
 void khusus2(listTurnamen &lt, listTim &ltm, BST &T)
 {
     if (!adaDataSementaraKhusus)
@@ -176,7 +176,7 @@ void khusus2(listTurnamen &lt, listTim &ltm, BST &T)
     adaDataSementaraKhusus = false;
 }
 
-// KHUSUS 3: klasemen (menang terbanyak, lalu poin tertinggi)
+//nampilin klasemen satu turnamen, urut menang terbanyak terus poin tertinggi
 void khusus3(listTurnamen &lt, listTim &ltm, BST &T)
 {
     if (isEmptyTurnamen(lt))
