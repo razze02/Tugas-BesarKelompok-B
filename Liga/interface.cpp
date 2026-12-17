@@ -23,13 +23,6 @@ static int bacaInt()
     return x;
 }
 
-static void jeda()
-{
-    cout << "\nTekan Enter untuk lanjut...";
-    cin.ignore(1000, '\n');
-    cin.get();
-}
-
 // ---------- turnamen ----------
 static adrTurnamen buatTurnamen(listTurnamen &LT)
 {
@@ -230,8 +223,7 @@ void menu(listTurnamen &LT, listTim &LTim, BST &T)
                 loadDummy(LT, LTim, T);
                 cout << "Berhasil memuat 32 data dummy:" << endl;
                 cout << "5 turnamen, 6 tim, 11 partisipasi, 10 pertandingan." << endl;
-            }
-            jeda();
+            }     
             break;
         case 2:
             menuTurnamen(LT, LTim, T);
@@ -295,7 +287,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
                 insertFirstTurnamen(LT, p);
                 cout << "Turnamen berhasil ditambahkan di awal." << endl;
             }
-            jeda();
+           
             break;
         }
         case 2:
@@ -306,7 +298,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
                 insertLastTurnamen(LT, p);
                 cout << "Turnamen berhasil ditambahkan di akhir." << endl;
             }
-            jeda();
+           
             break;
         }
         case 3:
@@ -328,7 +320,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
                     cout << "Turnamen berhasil disisipkan." << endl;
                 }
             }
-            jeda();
+           
             break;
         }
         case 4:
@@ -344,7 +336,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
                 cout << "Turnamen " << p->info.idTurnamen << " dihapus (beserta relasinya)." << endl;
                 dealokasiTurnamen(p);
             }
-            jeda();
+           
             break;
         }
         case 5:
@@ -360,7 +352,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
                 cout << "Turnamen " << p->info.idTurnamen << " dihapus (beserta relasinya)." << endl;
                 dealokasiTurnamen(p);
             }
-            jeda();
+           
             break;
         }
         case 6:
@@ -387,12 +379,12 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
                     dealokasiTurnamen(p);
                 }
             }
-            jeda();
+           
             break;
         }
         case 7:
             showAllturnamen(LT);
-            jeda();
+           
             break;
         case 8:
         {
@@ -408,7 +400,7 @@ void menuTurnamen(listTurnamen &LT, listTim &LTim, BST &T)
             {
                 tampilTurnamen(p);
             }
-            jeda();
+           
             break;
         }
         case 0:
@@ -453,7 +445,7 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
                 insertFirstTim(LTim, p);
                 cout << "Tim berhasil ditambahkan di awal." << endl;
             }
-            jeda();
+           
             break;
         }
         case 2:
@@ -464,7 +456,7 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
                 insertLastTim(LTim, p);
                 cout << "Tim berhasil ditambahkan di akhir." << endl;
             }
-            jeda();
+           
             break;
         }
         case 3:
@@ -486,7 +478,7 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
                     cout << "Tim berhasil disisipkan." << endl;
                 }
             }
-            jeda();
+           
             break;
         }
         case 4:
@@ -502,7 +494,7 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
                 deleteFirstTim(LTim, p);
                 selesaiHapusTim(p, n);
             }
-            jeda();
+           
             break;
         }
         case 5:
@@ -523,7 +515,7 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
                 deleteLastTim(LTim, p);
                 selesaiHapusTim(p, n);
             }
-            jeda();
+           
             break;
         }
         case 6:
@@ -547,12 +539,12 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
                 deleteAfterTim(LTim, prec, p);
                 selesaiHapusTim(p, n);
             }
-            jeda();
+           
             break;
         }
         case 7:
             showTim(LTim);
-            jeda();
+           
             break;
         case 8:
         {
@@ -568,7 +560,7 @@ void menuTim(listTurnamen &LT, listTim &LTim, BST &T)
             {
                 tampilTim(p);
             }
-            jeda();
+           
             break;
         }
         case 0:
@@ -619,7 +611,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     cout << "Relasi berhasil ditambahkan di awal." << endl;
                 }
             }
-            jeda();
+           
             break;
         }
         case 2:
@@ -634,7 +626,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     cout << "Relasi berhasil ditambahkan di akhir." << endl;
                 }
             }
-            jeda();
+           
             break;
         }
         case 3:
@@ -660,7 +652,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     }
                 }
             }
-            jeda();
+           
             break;
         }
         case 4:
@@ -680,7 +672,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     deleteElmPartisipasi(p);
                 }
             }
-            jeda();
+           
             break;
         }
         case 5:
@@ -700,7 +692,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     deleteElmPartisipasi(p);
                 }
             }
-            jeda();
+           
             break;
         }
         case 6:
@@ -728,7 +720,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     deleteElmPartisipasi(p);
                 }
             }
-            jeda();
+           
             break;
         }
         case 7:
@@ -740,7 +732,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                 cout << "----------------------------------------" << endl;
                 showPartisipasi(t->daftarPartisipasi);
             }
-            jeda();
+           
             break;
         }
         case 8:
@@ -757,7 +749,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                 showPartisipasi(t->daftarPartisipasi);
                 t = t->next;
             }
-            jeda();
+           
             break;
         }
         case 9:
@@ -782,7 +774,7 @@ void menuPartisipasi(listTurnamen &LT, listTim &LTim, BST &T)
                     cout << "Status Peserta      : " << r->info.statusPeserta << endl;
                 }
             }
-            jeda();
+           
             break;
         }
         case 0:
@@ -818,19 +810,19 @@ void menuKhusus(listTurnamen &LT, listTim &LTim, BST &T)
         {
         case 1:
             khusus1(LT, LTim, T);
-            jeda();
+           
             break;
         case 2:
             khusus2(LT, LTim, T);
-            jeda();
+           
             break;
         case 3:
             khusus3(LT, LTim, T);
-            jeda();
+           
             break;
         case 4:
             khusus4(LT, LTim, T);
-            jeda();
+           
             break;
         case 0:
             break;
@@ -863,15 +855,15 @@ void menuBonus(listTurnamen &LT, listTim &LTim, BST &T)
         {
         case 1:
             bonus1(LT, LTim, T);
-            jeda();
+           
             break;
         case 2:
             bonus2(LT, LTim, T);
-            jeda();
+           
             break;
         case 3:
             bonus3(LT, LTim, T);
-            jeda();
+           
             break;
         case 0:
             break;
@@ -909,24 +901,24 @@ void menuBST(listTurnamen &LT, listTim &LTim, BST &T)
         case 1:
             if (isEmptyBST(T)) cout << "BST masih kosong!" << endl;
             else printInOrder(T);
-            jeda();
+           
             break;
         case 2:
             if (isEmptyBST(T)) cout << "BST masih kosong!" << endl;
             else printPreOrder(T);
-            jeda();
+           
             break;
         case 3:
             if (isEmptyBST(T)) cout << "BST masih kosong!" << endl;
             else printPostOrder(T);
-            jeda();
+           
             break;
         case 4:
         {
             adrPertandingan p = findMinPertandingan(T);
             if (p == nullptr) cout << "BST masih kosong!" << endl;
             else tampilPertandingan(p);
-            jeda();
+           
             break;
         }
         case 5:
@@ -934,13 +926,13 @@ void menuBST(listTurnamen &LT, listTim &LTim, BST &T)
             adrPertandingan p = findMaxPertandingan(T);
             if (p == nullptr) cout << "BST masih kosong!" << endl;
             else tampilPertandingan(p);
-            jeda();
+           
             break;
         }
         case 6:
             cout << "Tinggi BST  : " << heightBST(T) << endl;
             cout << "Jumlah Node : " << countNodeBST(T) << endl;
-            jeda();
+           
             break;
         case 7:
         {
@@ -950,7 +942,7 @@ void menuBST(listTurnamen &LT, listTim &LTim, BST &T)
             adrPertandingan p = findPertandingan(T, id);
             if (p == nullptr) cout << "Pertandingan tidak ditemukan!" << endl;
             else tampilPertandingan(p);
-            jeda();
+           
             break;
         }
         case 0:
