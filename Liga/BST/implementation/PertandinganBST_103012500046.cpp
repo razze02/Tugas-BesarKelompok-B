@@ -1,5 +1,19 @@
 #include "../../BST/header/pertandinganBST.h"
 
+// fungsi tambahan buat bantu
+static void cetakNode(adrPertandingan p)
+{
+    cout << "ID Pertandingan : " << p->info.idPertandingan << endl;
+    cout << "ID Turnamen     : " << p->info.idTurnamen << endl;
+    cout << "Babak           : " << p->info.babak << endl;
+    cout << "ID Tim 1        : " << p->info.idTim1 << endl;
+    cout << "ID Tim 2        : " << p->info.idTim2 << endl;
+    cout << "Skor Tim 1      : " << p->info.skorTim1 << endl;
+    cout << "Skor Tim 2      : " << p->info.skorTim2 << endl;
+    cout << "Pemenang        : " << p->info.pemenang << endl;
+    cout << "-----------------------------" << endl;
+}
+
 //Menghapus data pertandingan berdasarkan ID pertandingan.
 void deletePertandinganById(BST &q, string idPertandingan)
 {
