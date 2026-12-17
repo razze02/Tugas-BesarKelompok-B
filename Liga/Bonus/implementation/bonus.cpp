@@ -1,6 +1,6 @@
 #include "../../Bonus/header/bonus.h"
 
-//ngitung jumlah tim peserta di satu turnamen
+//ngitung jumlah tim peserta di satu turnamen (fungsi bantu)
 static int hitungPeserta(adrTurnamen t)
 {
     int jumlah = 0;
@@ -14,7 +14,7 @@ static int hitungPeserta(adrTurnamen t)
     return jumlah;
 }
 
-//telusuri BST in-order, tampilin pertandingan yang melibatkan idTim
+//telusuri BST in-order, tampilin pertandingan yang melibatkan idTim (fungsi bantu)
 static void riwayatTim(adrPertandingan p, listTim &ltm, string idTim, int &jumlah)
 {
     if (p == nullptr)
@@ -80,7 +80,6 @@ static void riwayatTim(adrPertandingan p, listTim &ltm, string idTim, int &jumla
     riwayatTim(p->right, ltm, idTim, jumlah);
 }
 
-// BONUS 1
 // Menampilkan tim dengan jumlah kemenangan terbanyak untuk seluruh turnamen
 void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
 {
@@ -125,7 +124,6 @@ void bonus1(listTurnamen &lt, listTim &ltm, BST &T)
     }
 }
 
-// BONUS 2
 // Menampilkan turnamen dengan jumlah tim peserta terbanyak
 void bonus2(listTurnamen &lt, listTim &ltm, BST &T)
 {
@@ -179,7 +177,6 @@ void bonus2(listTurnamen &lt, listTim &ltm, BST &T)
     }
 }
 
-// BONUS 3
 // Menampilkan riwayat pertandingan suatu tim
 void bonus3(listTurnamen &lt, listTim &ltm, BST &T)
 {
