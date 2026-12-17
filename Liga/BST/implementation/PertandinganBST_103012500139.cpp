@@ -75,7 +75,7 @@ adrPertandingan findPertandingan(BST q, string idPertandingan)
 
 //nyisipin node p ke BST sesuai idPertandingan, kalau id udah ada nggak dimasukin
 void insertPertandingan(BST &q, adrPertandingan p)
-{
+{   
     if (p == nullptr)
     {
         return;
